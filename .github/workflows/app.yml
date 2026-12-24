@@ -1,0 +1,37 @@
+name: 打包 App
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', 'app/**', '.github/workflows/app.yml']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run www && npx cap add android && npx capacitor-assets generate --android --iconBackgroundColor '#1c2134' --splashBackgroundColor '#15171f'
+      - run: cd android && ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: android-test-apk, path: app/android/app/build/outputs/apk/debug/app-debug.apk, retention-days: 30 }
+  ios:
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run www && npx cap add ios && npx capacitor-assets generate --ios --iconBackgroundColor '#1c2134' --splashBackgroundColor '#15171f'
+      - name: 確認 iOS 版編得過（模擬器用，未簽章）
+        run: xcodebuild -workspace ios/App/App.xcworkspace -scheme App -sdk iphonesimulator -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -20
+        shell: bash -eo pipefail {0}

@@ -1,0 +1,7 @@
+{
+  "appId": "io.github.fruitsix.zhuzhu6",
+  "appName": "珠珠六連",
+  "webDir": "www",
+  "backgroundColor": "#15171f",
+  "ios": { "contentInset": "never" }
+}

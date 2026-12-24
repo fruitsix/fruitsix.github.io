@@ -1,0 +1,1 @@
+{ "name": "zhuzhu6-relay", "private": true, "type": "module", "scripts": { "dev": "wrangler dev --port 8790", "deploy": "wrangler deploy", "test": "node test.mjs" }, "devDependencies": { "miniflare": "^4.0.0", "ws": "^8.18.0", "wrangler": "^4.0.0" } }
