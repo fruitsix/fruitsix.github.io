@@ -1223,7 +1223,7 @@ function itShow(t,m,n,note){
 }
 function itGift(){
   const T=dayKey();
-  if(!save.it){if(save.adv.filter(Boolean).length<3)return;save.it={h:3,p:3,r:3,m:3};save.gs=starSum()/20|0;save.gd=T;keepSave();itShow('送你道具！','卡關的時候拿出來用，全部免費。',save.it,'每天登入、每拿 20 顆星、打贏大魔王都會再送。只能在闖關地圖使用。');sfx('go');return}
+  if(!save.it){save.it={h:3,p:3,r:3,m:3};save.gs=starSum()/20|0;save.gd=T;keepSave();itShow('送你道具！','卡關的時候拿出來用，全部免費。',save.it,'每天登入、每拿 20 顆星、打贏大魔王都會再送。只能在闖關地圖使用。');sfx('go');return}
   if(save.gd===T)return;save.gd=T;const k='hpmr'[Math.floor(Date.parse(T)/864e5)%4],G={[k]:1};itAdd(G);keepSave();itShow('今天的禮物','歡迎回來！送你這個：',G,'明天再來還有。');sfx('go');
 }
 $('bItX').onclick=()=>{$('itOv').hidden=true};
