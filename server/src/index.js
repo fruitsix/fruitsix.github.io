@@ -1,4 +1,4 @@
-// 珠珠六連的連線轉送：同一個房間的人互相轉送訊息，不儲存任何內容。
+// 六捲咩疊疊消的連線轉送：同一個房間的人互相轉送訊息，不儲存任何內容。
 import { DurableObject } from 'cloudflare:workers';
 
 const MAX_PEOPLE = 6;      // 一間房最多幾條連線（含還沒斷乾淨的舊連線）
