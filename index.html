@@ -128,6 +128,15 @@ body.nopad main{touch-action:none}
 body.ovl main{position:relative}
 body.ovl #oppBox{position:absolute;opacity:.9;transition:opacity .2s;pointer-events:none;z-index:2}
 body.ovl #oppName{position:absolute;left:4px;top:2px;font-size:12px}
+.chip{font-style:normal;display:inline-flex;align-items:center;gap:3px;margin-right:9px;vertical-align:middle}.chip u{text-decoration:none;font-weight:800;font-size:19px;color:var(--ink)}.chip canvas{flex:none}.chip.ok u{color:var(--tl)}.chip.rd{font-weight:800;color:#ff8a7a;font-size:15px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}body.av #tip{padding-top:5px;padding-bottom:5px}body.av #tip b{line-height:1.3}body.nxt #side{display:none}body.nxt #tip .nxf{flex:none;margin:0;padding:2px 4px}body.av #tipM{display:flex;flex-wrap:wrap;align-items:center;min-height:28px}
+.gl{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 12px;margin:8px 0;border-radius:14px;border:1px solid var(--line);background:var(--glass)}.gl canvas{flex:none}.gl span{flex:1;font-size:16px;font-weight:700}.gl b{font-size:26px;color:var(--gold)}#advM{font-size:17px;font-weight:700;color:var(--ink)}#advX{color:#ff8a7a;font-weight:700;min-height:0}#advX:empty{display:none}
+#mapOv{padding:0;flex-direction:column;align-items:stretch;justify-content:flex-start;background:var(--deep)}#mapH{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 14px) 8px calc(env(safe-area-inset-left) + 14px);border-bottom:1px solid var(--line)}#mapH b{flex:1;font-size:22px;color:var(--h1,#fff)}#mapH span{font-weight:800;color:var(--gold);font-size:18px;white-space:nowrap}
+#mapS{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:env(safe-area-inset-bottom)}.wd{position:relative;margin:0 auto;overflow:hidden}.wd::before{content:'';position:absolute;inset:0;background:var(--wc);opacity:.1}.wd svg{position:absolute;inset:0}.wd path{fill:none;stroke:var(--wc);stroke-width:9;stroke-linecap:round;stroke-dasharray:0 17;opacity:.55}
+.dc{position:absolute;width:48px;height:48px;transform:translate(-50%,-50%);opacity:.3}.wh{position:absolute;left:0;right:0;bottom:0;height:92px;padding:12px 16px;text-align:center;background:var(--card,#2b2163);border-top:4px solid var(--wc);border-bottom:1px solid var(--line)}.wh b{display:block;font-size:22px;color:var(--ink)}.wh small{font-size:15px;color:var(--mut)}
+.nd{position:absolute;width:58px;height:58px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--line);background:var(--alt,#352878);color:var(--ink);font:inherit;font-size:20px;font-weight:800;cursor:pointer;padding:0;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.3)}.nd em{font-style:normal}.nd:disabled{color:var(--mut);cursor:default;background:var(--card,#2b2163);box-shadow:none}.nd.ok{background:var(--big,#22b8ac);color:var(--bigink,#06201f);border-color:transparent}
+.nd.vs{width:66px;height:66px;background:none!important;border:0;box-shadow:none}.nd.bs{width:82px;height:82px}.nd.vs canvas{width:100%;height:100%;grid-area:1/1}.nd.vs em{position:absolute;right:-8px;top:-4px;min-width:30px;padding:0 5px;border-radius:12px;background:var(--card,#2b2163);border:1px solid var(--line);color:var(--ink);font-size:15px}.nd .st{position:absolute;left:50%;top:calc(100% - 7px);transform:translateX(-50%);font-size:16px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+@media(max-height:480px){#advOv .card{max-width:560px;padding:12px 18px}#advOv h2{font-size:28px;float:left}#advS{font-size:28px;text-align:right}#advG{clear:both;display:flex;gap:8px;flex-wrap:wrap}#advG .gl{flex:1 1 220px;margin:4px 0;min-height:48px}#advOv .bt{display:grid;grid-template-columns:2fr 1fr;gap:8px}#advOv p{margin:3px 0}#advOv .big{margin:4px 0;min-height:48px}}
+.nd.now::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:4px solid var(--gold);animation:np 1.3s ease-in-out infinite}@keyframes np{50%{transform:scale(1.1);opacity:.5}}
 </style>
 <script>if(/github\.io$|^localhost$/.test(location.hostname)){document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="珠珠六連"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#15171f">');if('serviceWorker'in navigator&&!window.Capacitor)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </head>
@@ -162,7 +171,7 @@ body.ovl #oppName{position:absolute;left:4px;top:2px;font-size:12px}
     <canvas id="logo"></canvas>
     <h2>珠珠六連</h2>
     <p id="intro"></p>
-    <button class="big" id="bLadder">闖關（8 位對手）</button>
+    <button class="big" id="bLadder">闖關地圖</button>
     <button class="big hot" id="bOnline">和朋友連線對戰</button>
     <div class="row two"><button class="big alt" id="bDay">今日挑戰</button><button class="big alt" id="bPz">解題 100 關</button></div>
     <div class="row"><button class="big alt" id="bTut">教學</button><button class="big alt" id="bSolo">練習</button><button class="big alt" id="bBad">成就</button></div>
@@ -172,6 +181,7 @@ body.ovl #oppName{position:absolute;left:4px;top:2px;font-size:12px}
       <button class="big alt" data-cpu="1">普通</button>
       <button class="big alt" data-cpu="2">困難</button>
     </div>
+    <button class="big alt" id="bFoe">挑戰 8 位對手</button>
     <details id="setBox"><summary class="lbl sm">遊戲設定與音樂</summary>
     <div class="opt"><span>珠子造型</span><button class="sel" id="oSkin"></button></div>
     <div class="opt"><span>語言</span><button class="sel" id="oLang"></button></div>
@@ -205,9 +215,11 @@ body.ovl #oppName{position:absolute;left:4px;top:2px;font-size:12px}
 </div>
 
 
+<div class="ov" id="mapOv" hidden><div id="mapH"><button class="mini" id="bMapX">返回</button><b>闖關地圖</b><span><i style="font-style:normal">★</i> <i id="mapT" style="font-style:normal"></i></span></div><div id="mapS"></div></div>
+<div class="ov" id="advOv" hidden><div class="card"><h2 id="advT"></h2><div id="advS" class="st bigst"></div><div id="advG"></div><p id="advM"></p><p id="advX"></p><div class="bt"><button class="big" id="bAdvGo">開始</button><button class="big alt" id="bAdvX">返回</button></div></div></div>
 <div class="ov" id="ladder" hidden>
   <div class="card">
-    <h2>闖關</h2>
+    <h2>8 位對手</h2>
     <p id="ladSum"></p>
     <div id="ladList"></div>
     <button class="big alt" id="bLadBack">返回</button>
@@ -284,7 +296,7 @@ function mvApply(code){
     const L=localStorage,num=(v,hi)=>Math.max(0,Math.min(hi,Math.floor(+v)||0)),arr=v=>Array.isArray(v)?v:[],ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
     const A=ob(JSON.parse(L.getItem('zz6save')||'{}')),B=ob(q.s),ids=(k,hi)=>[...new Set([...arr(A[k]),...arr(B[k])].filter(i=>Number.isInteger(i)&&i>=0&&i<hi))];
     A.lad=Array.from({length:Math.min(8,Math.max(arr(A.lad).length,arr(B.lad).length))},(_,i)=>Math.max(num(arr(A.lad)[i],3),num(arr(B.lad)[i],3)));
-    A.pz=ids('pz',100);A.bad=ids('bad',16);A.tut=Math.max(num(A.tut,9),num(B.tut,9));
+    A.adv=Array.from({length:Math.min(120,Math.max(arr(A.adv).length,arr(B.adv).length))},(_,i)=>Math.max(num(arr(A.adv)[i],3),num(arr(B.adv)[i],3)));A.pz=ids('pz',100);A.bad=ids('bad',40);A.tut=Math.max(num(A.tut,9),num(B.tut,9));
     const ca=ob(A.ct),cb=ob(B.ct);A.ct={};for(const k of['ring','pyr','line','ball','dbl'])A.ct[k]=Math.max(num(ca[k],1e9),num(cb[k],1e9));
     const da=ob(A.day),db=ob(B.day),ok=/^\d{4}-\d\d?-\d\d?$/;A.day=da;
     if(ok.test(db.d)){if(!da.d||db.d>da.d)A.day={d:db.d,best:num(db.best,1e9),n:num(db.n,9999)};else if(db.d===da.d)A.day={d:da.d,best:Math.max(num(da.best,1e9),num(db.best,1e9)),n:Math.max(num(da.n,9999),num(db.n,9999))}}
@@ -302,8 +314,8 @@ let mvDone=0;
 if(/^#mv=/.test(location.hash)){mvDone=mvApply(location.hash)?1:-1;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 try{if(sessionStorage.getItem('zz6mv')){mvDone=1;sessionStorage.removeItem('zz6mv')}}catch(e){}
 let LANG='zh';try{LANG=localStorage.getItem('zz6lang')||((navigator.languages||[navigator.language]).some(l=>/^zh/i.test(l))?'zh':'en')}catch(e){}
-const EN={"珠珠六連":"Bead Six","提示":"Hint","重來":"Retry","離開":"Quit","下一個":"Next","分數":"Score","電腦":"CPU","三個一組的珠子往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的珠子會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of beads and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","三個一組的水果往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的水果會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of fruit and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","三個一組的花磚往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的花磚會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of tiles and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","三個一組的貓咪往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的貓咪會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of cats and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","闖關（8 位對手）":"Challengers (8 rivals)","和朋友連線對戰":"Play a friend online","今日挑戰":"Daily run","解題 100 關":"100 puzzles","教學":"Learn","練習":"Solo","成就":"Awards","快速對戰（電腦）":"Quick match (CPU)","簡單":"Easy","普通":"Normal","困難":"Hard","遊戲設定與音樂":"Settings & music","珠子造型":"Bead style","導引":"Shape guide","不利設定":"Handicap","直式版面":"Portrait layout","操作方式":"Controls","配色":"Theme","背景音樂":"Music","音樂":"Track","試聽":"Play","停止":"Stop","目前：內建音樂":"Now: built-in music","換成我的音樂":"Use my music","用內建音樂":"Use built-in","詳細規則":"Full rules","闖關":"Challengers","返回":"Back","解題":"Puzzles","連線對戰":"Online match","兩支手機打開同一個頁面，輸入同一組房間碼就能對戰。":"Open the game on both phones and enter the same room code.","你的暱稱":"Your nickname","房間碼（4 碼英文或數字）":"Room code (4 letters or digits)","進入房間":"Enter room","產生新房間碼":"New room code","等待對手":"Waiting for rival","把這組房間碼告訴對方：":"Share this room code:","正在連線…":"Connecting…","傳邀請給對方":"Send invite","準備好了":"I'm ready","離開房間":"Leave room","你贏了！":"You win!","你輸了…":"You lose…","再來一局":"Play again","傳成績給朋友":"Share my score","看所有關卡":"All rivals","回到選單":"Main menu","暫停":"Paused","繼續":"Resume","結束這局":"End match","背景音樂開關":"Music on/off","音效開關":"Sound on/off","你的珠槽":"Your board","逆時針旋轉":"Rotate left","左移":"Move left","直接落下":"Drop","右移":"Move right","順時針旋轉":"Rotate right","花環":"Wreath","疊塔":"Tower","長虹":"Rainbow","小芽":"Sprout","剛學會玩，慢慢來":"Just learning, takes it slow","圓圓":"Roly","常常發呆，偶爾會消":"A daydreamer who sometimes clears","豆豆":"Bean","開始懂得排造型了":"Starting to build shapes","阿塔":"Tau","最愛疊塔":"Loves Towers","小虹":"Iris","專門排長虹":"Rainbow specialist","花婆婆":"Granny Bloom","花環高手，一出手就是 36 顆":"Wreath master: 36 beads a hit","閃電":"Bolt","手速飛快，不給你喘氣":"Lightning hands, no mercy","珠王":"Bead King","會多想一步，沒有弱點":"Thinks ahead. No weakness","遊戲結束":"Game over","全部過關！":"All cleared!","差一點，再挑戰一次！":"So close. Try again!","對手離線了，這局不算戰績。":"Your rival went offline. This match doesn't count.","夜灰":"Night","米白":"Cream","墨綠":"Forest","暖棕":"Cocoa","華麗":"Vivid","琉璃珠":"Glass","水果":"Fruit","花磚":"Tiles","貓咪":"Cats","左右並排":"Side by side","上下錯開":"Stacked","我大對手小":"Mine bigger","對手小視窗":"Mini rival","無":"Off","有":"On","我":"Me","對手":"Rival","按鈕":"Buttons","手指滑動":"Swipe","打贏上一關才會出現":"Beat the previous rival to unlock","？？？":"???","先練習移動":"First, move around","按 ‹ › 左右移動，按最旁邊的按鈕旋轉。好了就按中間紅色的「落下」。":"Use ‹ › to move and the outer buttons to rotate. Then press the red drop button.","左右滑動＝移動，點左右半邊＝旋轉，往下快滑＝落下。":"Swipe sideways to move, tap either half to rotate, flick down to drop.","六顆同色相連就消除":"Six linked beads clear","底下已經有 4 顆紅珠。把手上的 2 顆紅珠疊上去，湊滿 6 顆。":"There are 4 red beads below. Add your 2 reds to make 6.","排出造型，就能攻擊":"Build a shape to attack","看虛線圈：再補 2 顆紅珠，就能圍成一圈「花環」。場上的紅珠會全部消除，還會攻擊對手！":"See the dashed circles? Two more reds complete a Wreath. It clears every red bead and attacks your rival!","再試一次":"Try again","學會了！":"You've got it!","造型一共三種：花環、疊塔、長虹。去闖關試試看吧。":"There are three shapes: Wreath, Tower and Rainbow. Go try the challengers.","再練一次":"Practise again","最後一組":"Last trio","只有一組":"Just one trio","排成別的造型了":"That was a different shape","回到開頭，再試一次":"Back to the start. Try again.","疊過紅線了":"Over the line","解開了！":"Solved!","下一題":"Next puzzle","看所有題目":"All puzzles","差一點，再試一次":"So close. Try again","疊太高了，再試一次":"Too high. Try again","今日新紀錄！":"New best today!","時間到":"Time's up","已複製，貼到 LINE 就可以":"Copied. Paste it anywhere","這支手機無法分享":"Sharing isn't available here","初次花環":"First Wreath","花環達人":"Wreath expert","初次疊塔":"First Tower","疊塔達人":"Tower expert","初次長虹":"First Rainbow","長虹達人":"Rainbow expert","清潔隊":"Clean-up crew","一共消除 2000 顆珠子":"Clear 2000 beads in total","一箭雙鵰":"Two at once","同一次消除排出 2 個造型":"Make 2 shapes in one clear","踏出第一步":"First step","挑戰珠王":"King slayer","滿天星":"Starry sky","闖關拿滿 24 顆星":"Collect all 24 stars","動動腦":"Thinker","解題高手":"Puzzle pro","百題達成":"Centurion","天天報到":"Every day","連續挑戰 7 天":"Play 7 daily runs in a row","好對手":"Good rivals","和朋友連線打完 10 場":"Finish 10 online matches","完成":"Done","單人練習":"Solo","連線":"Online","左右滑動＝移動 · 點左/右半邊＝旋轉 · 往下快滑＝落下":"Swipe to move · tap a half to rotate · flick down to drop","開始！":"Go!","夜光":"Night glow","雨天":"Rainy day","木盒":"Music box","我的音樂":"My music","連線對戰不會暫停，對手還在繼續。":"Online matches don't pause. Your rival is still playing.","房間碼已經填好了，按「進入房間」就可以。":"The room code is filled in. Just tap Enter room.","房間碼至少 3 碼。":"The room code needs at least 3 characters.","連線中…":"Connecting…","這個畫面目前無法連線。請用網址打開遊戲（不要直接開檔案）。":"Online play isn't available here. Open the game from its web address.","等待對手準備…":"Waiting for rival…","對手離線":"Rival offline","已進入房間，等對方用同一組房間碼加入…":"You're in. Waiting for your rival to join…","對方準備好了，再來一局！":"Rival is ready. Play again!","這是你自己手機上的另一個頁面，請等對方加入。":"That's another page on your own phone. Waiting for your rival.","未知錯誤":"unknown error","連不上伺服器（網路可能擋住了）":"can't reach the server","語言":"Language","搬進度":"Move progress","複製":"Copy","貼上":"Paste","進度已複製，到新的地方按「貼上」":"Copied. Tap Paste in the new place.","請全選複製這串進度碼":"Select all and copy this code","把進度碼貼在這裡":"Paste your progress code here","這串不是進度碼，請重新複製一次":"That is not a progress code. Copy it again.","進度搬好了！":"Progress moved!","進度沒有搬成功，請再試一次":"Could not move progress. Try again.","玩家":"Player"};
-const ENR=[["^‹\\s+(.+?)\\s+›$","‹  $T1  ›"],["^(\\d+)\\. (.+)$","$1. $T2"],["^已拿到 (\\d+) / (\\d+) 顆星$","$1 / $2 stars"],["^電腦 · (.+)$","CPU · $T1"],["^闖關 (\\d+) · (.+)$","Rival $1 · $T2"],["^教學 (.+)$","Learn $1"],["^解題 (.+)$","Puzzle $1"],["^剩 (\\d+) 秒$","$1 s left"],["^排出「(.+)」$","Build a $T1"],["^放在白圈，(.+)$","Use the white rings. $T1"],["^剩 (\\d+) 組$","$1 trios left"],["^消掉了，但不是「(.+)」$","Cleared, but not a $T1"],["^還沒排出「(.+)」$","Not a $T1 yet"],["^第 (\\d+) 題完成，一共解開 (\\d+) / (\\d+) 題。$","Puzzle $1 done. Solved $2 / $3."],["^第 (\\d+) 題(，已完成)?$","Puzzle $1"],["^用指定的珠子排出造型。已解開 (\\d+) / (\\d+) 題。$","Build the shape with the beads you get. Solved $1 / $2."],["^分數 (\\d+)，今天最高 (\\d+)。排出造型 (\\d+) 次，連續挑戰 (\\d+) 天。$","Score $1, best today $2. Shapes: $3. Day streak: $4."],["^分數 (\\d+)\\s+最佳 (\\d+)$","Score $1 · Best $2"],["^你的分數 (\\d+)$","Your score $1"],["^打贏「(.+)」！$","You beat $T1!"],["^「(.+)」贏了$","$T1 wins"],["^用時 (?:(\\d+) 分 )?(\\d+) 秒。90 秒內 3 顆星，3 分鐘內 2 顆星。$","Time $M1$2 s. Under 90 s: 3 stars. Under 3 min: 2 stars."],["^下一關：(.+)$","Next: $T1"],["^排出 (\\d+) 次(.+)$","Build $1 × $T2"],["^打贏(.+)$","Beat $T1"],["^解開 (\\d+) 題$","Solve $1 puzzles"],["^達成成就：(.+)$","Award: $L1"],["^已達成 (\\d+) / (\\d+) 個$","$1 / $2 earned"],["^目前：(.+)$","Now: $T1"],["^進不了房間：(.+)。請稍後再試。$","Couldn't enter: $T1. Please try again."],["^你和「(.+)」：你 (\\d+) 勝，對方 (\\d+) 勝$","You vs $1: $2 – $3"],["^目前戰績：你 (\\d+) 勝，對方 (\\d+) 勝$","Record: you $1 – $2 rival"],["^「(.+)」已經準備好了！(按.+)?$","$1 is ready! Tap I'm ready to start."],["^「(.+)」還在看上一局的結果，等對方按「再來一局」。$","$1 is still on the results screen."],["^你準備好了，等「(.+)」也按下「準備好了」。$","You're ready. Waiting for $1."],["^「(.+)」已加入。.+$","$1 joined. Both tap I'm ready to start."],["^(花環|疊塔|長虹)(?:・(花環|疊塔|長虹))?！$","$T1!"],["^珠珠六連 (\\S+) 今日挑戰：(\\d+) 分！.+$","Bead Six daily run $1: $2 points! Everyone gets the same beads today. Your turn."],["^來玩珠珠六連！點開就能跟我對戰，房間碼 (.+)$","Play Bead Six with me! Tap to join, room code $1"],["^來玩珠珠六連！$","Come play Bead Six!"]].map(([a,b])=>[new RegExp(a),b]);
+const EN={"組數用完了":"Out of trios","闖關地圖":"Adventure map","挑戰 8 位對手":"Face 8 rivals","8 位對手":"8 rivals","開始":"Start","下一關":"Next level","看地圖":"Back to map","去闖關地圖":"Go to the map","過關！":"Level clear!","世界過關！":"World clear!","突襲來了":"Raid now!","對手有點累了，動作變慢":"Your rival is tired and slows down","先跟你玩玩看":"Just warming up","這次會認真一點":"More serious this time","使出全力了":"Full power","這關落下比較快":"Beads fall faster here","消除任何顏色的珠子":"Clear beads of any colour","消除指定的顏色":"Clear this colour","排出造型，哪一種都可以":"Build any special shape","排出花環":"Build a Wreath","排出疊塔":"Build a Tower","排出長虹":"Build a Rainbow","救出星星：把有星星的珠子消掉":"Free the stars: clear beads with a star","敲碎石頭：在石頭旁邊消除":"Break stones: clear beads next to them","融化冰塊：在冰塊旁邊消除":"Melt ice: clear beads next to it","新芽果園":"Sprout Orchard","先熱身，熟悉消除和造型":"Warm up with clears and shapes","圓圓池塘":"Round Pond","把困住的星星救出來":"Free the trapped stars","豆豆田":"Bean Field","田裡有石頭，在旁邊消除就會碎":"Clear next to stones to break them","疊塔山":"Tower Hill","阿塔的地盤，多練疊塔":"Time to practise Towers","彩虹谷":"Rainbow Valley","小心突襲，每隔幾組會掉下一排":"Watch out for raids every few trios","花環花園":"Wreath Garden","天冷結冰了，在旁邊消除就會融化":"Clear next to ice to melt it","閃電峽谷":"Lightning Canyon","落下越來越快":"Beads fall faster and faster","珠王城":"King's Castle","所有考驗一起來":"Everything at once","出發了":"On the road","闖過第 15 關":"Clear level 15","半山腰":"Halfway up","闖過第 60 關":"Clear level 60","登頂":"Summit","闖過第 120 關":"Clear level 120","摘星人":"Star catcher","闖關地圖拿 200 顆星":"Earn 200 stars on the map","珠珠六連":"Bead Six","提示":"Hint","重來":"Retry","離開":"Quit","下一個":"Next","分數":"Score","電腦":"CPU","三個一組的珠子往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的珠子會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of beads and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","三個一組的水果往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的水果會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of fruit and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","三個一組的花磚往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的花磚會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of tiles and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","三個一組的貓咪往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的貓咪會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of cats and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","闖關（8 位對手）":"Challengers (8 rivals)","和朋友連線對戰":"Play a friend online","今日挑戰":"Daily run","解題 100 關":"100 puzzles","教學":"Learn","練習":"Solo","成就":"Awards","快速對戰（電腦）":"Quick match (CPU)","簡單":"Easy","普通":"Normal","困難":"Hard","遊戲設定與音樂":"Settings & music","珠子造型":"Bead style","導引":"Shape guide","不利設定":"Handicap","直式版面":"Portrait layout","操作方式":"Controls","配色":"Theme","背景音樂":"Music","音樂":"Track","試聽":"Play","停止":"Stop","目前：內建音樂":"Now: built-in music","換成我的音樂":"Use my music","用內建音樂":"Use built-in","詳細規則":"Full rules","闖關":"Challengers","返回":"Back","解題":"Puzzles","連線對戰":"Online match","兩支手機打開同一個頁面，輸入同一組房間碼就能對戰。":"Open the game on both phones and enter the same room code.","你的暱稱":"Your nickname","房間碼（4 碼英文或數字）":"Room code (4 letters or digits)","進入房間":"Enter room","產生新房間碼":"New room code","等待對手":"Waiting for rival","把這組房間碼告訴對方：":"Share this room code:","正在連線…":"Connecting…","傳邀請給對方":"Send invite","準備好了":"I'm ready","離開房間":"Leave room","你贏了！":"You win!","你輸了…":"You lose…","再來一局":"Play again","傳成績給朋友":"Share my score","看所有關卡":"All rivals","回到選單":"Main menu","暫停":"Paused","繼續":"Resume","結束這局":"End match","背景音樂開關":"Music on/off","音效開關":"Sound on/off","你的珠槽":"Your board","逆時針旋轉":"Rotate left","左移":"Move left","直接落下":"Drop","右移":"Move right","順時針旋轉":"Rotate right","花環":"Wreath","疊塔":"Tower","長虹":"Rainbow","小芽":"Sprout","剛學會玩，慢慢來":"Just learning, takes it slow","圓圓":"Roly","常常發呆，偶爾會消":"A daydreamer who sometimes clears","豆豆":"Bean","開始懂得排造型了":"Starting to build shapes","阿塔":"Tau","最愛疊塔":"Loves Towers","小虹":"Iris","專門排長虹":"Rainbow specialist","花婆婆":"Granny Bloom","花環高手，一出手就是 36 顆":"Wreath master: 36 beads a hit","閃電":"Bolt","手速飛快，不給你喘氣":"Lightning hands, no mercy","珠王":"Bead King","會多想一步，沒有弱點":"Thinks ahead. No weakness","遊戲結束":"Game over","全部過關！":"All cleared!","差一點，再挑戰一次！":"So close. Try again!","對手離線了，這局不算戰績。":"Your rival went offline. This match doesn't count.","夜灰":"Night","米白":"Cream","墨綠":"Forest","暖棕":"Cocoa","華麗":"Vivid","琉璃珠":"Glass","水果":"Fruit","花磚":"Tiles","貓咪":"Cats","左右並排":"Side by side","上下錯開":"Stacked","我大對手小":"Mine bigger","對手小視窗":"Mini rival","無":"Off","有":"On","我":"Me","對手":"Rival","按鈕":"Buttons","手指滑動":"Swipe","打贏上一關才會出現":"Beat the previous rival to unlock","？？？":"???","先練習移動":"First, move around","按 ‹ › 左右移動，按最旁邊的按鈕旋轉。好了就按中間紅色的「落下」。":"Use ‹ › to move and the outer buttons to rotate. Then press the red drop button.","左右滑動＝移動，點左右半邊＝旋轉，往下快滑＝落下。":"Swipe sideways to move, tap either half to rotate, flick down to drop.","六顆同色相連就消除":"Six linked beads clear","底下已經有 4 顆紅珠。把手上的 2 顆紅珠疊上去，湊滿 6 顆。":"There are 4 red beads below. Add your 2 reds to make 6.","排出造型，就能攻擊":"Build a shape to attack","看虛線圈：再補 2 顆紅珠，就能圍成一圈「花環」。場上的紅珠會全部消除，還會攻擊對手！":"See the dashed circles? Two more reds complete a Wreath. It clears every red bead and attacks your rival!","再試一次":"Try again","學會了！":"You've got it!","造型一共三種：花環、疊塔、長虹。去闖關試試看吧。":"There are three shapes: Wreath, Tower and Rainbow. Go try the challengers.","再練一次":"Practise again","最後一組":"Last trio","只有一組":"Just one trio","排成別的造型了":"That was a different shape","回到開頭，再試一次":"Back to the start. Try again.","疊過紅線了":"Over the line","解開了！":"Solved!","下一題":"Next puzzle","看所有題目":"All puzzles","差一點，再試一次":"So close. Try again","疊太高了，再試一次":"Too high. Try again","今日新紀錄！":"New best today!","時間到":"Time's up","已複製，貼到 LINE 就可以":"Copied. Paste it anywhere","這支手機無法分享":"Sharing isn't available here","初次花環":"First Wreath","花環達人":"Wreath expert","初次疊塔":"First Tower","疊塔達人":"Tower expert","初次長虹":"First Rainbow","長虹達人":"Rainbow expert","清潔隊":"Clean-up crew","一共消除 2000 顆珠子":"Clear 2000 beads in total","一箭雙鵰":"Two at once","同一次消除排出 2 個造型":"Make 2 shapes in one clear","踏出第一步":"First step","挑戰珠王":"King slayer","滿天星":"Starry sky","闖關拿滿 24 顆星":"Collect all 24 stars","動動腦":"Thinker","解題高手":"Puzzle pro","百題達成":"Centurion","天天報到":"Every day","連續挑戰 7 天":"Play 7 daily runs in a row","好對手":"Good rivals","和朋友連線打完 10 場":"Finish 10 online matches","完成":"Done","單人練習":"Solo","連線":"Online","左右滑動＝移動 · 點左/右半邊＝旋轉 · 往下快滑＝落下":"Swipe to move · tap a half to rotate · flick down to drop","開始！":"Go!","夜光":"Night glow","雨天":"Rainy day","木盒":"Music box","我的音樂":"My music","連線對戰不會暫停，對手還在繼續。":"Online matches don't pause. Your rival is still playing.","房間碼已經填好了，按「進入房間」就可以。":"The room code is filled in. Just tap Enter room.","房間碼至少 3 碼。":"The room code needs at least 3 characters.","連線中…":"Connecting…","這個畫面目前無法連線。請用網址打開遊戲（不要直接開檔案）。":"Online play isn't available here. Open the game from its web address.","等待對手準備…":"Waiting for rival…","對手離線":"Rival offline","已進入房間，等對方用同一組房間碼加入…":"You're in. Waiting for your rival to join…","對方準備好了，再來一局！":"Rival is ready. Play again!","這是你自己手機上的另一個頁面，請等對方加入。":"That's another page on your own phone. Waiting for your rival.","未知錯誤":"unknown error","連不上伺服器（網路可能擋住了）":"can't reach the server","語言":"Language","搬進度":"Move progress","複製":"Copy","貼上":"Paste","進度已複製，到新的地方按「貼上」":"Copied. Tap Paste in the new place.","請全選複製這串進度碼":"Select all and copy this code","把進度碼貼在這裡":"Paste your progress code here","這串不是進度碼，請重新複製一次":"That is not a progress code. Copy it again.","進度搬好了！":"Progress moved!","進度沒有搬成功，請再試一次":"Could not move progress. Try again.","玩家":"Player"};
+const ENR=[["^第 (\\d+) 關$","Level $1"],["^突襲 (\\d+)$","Raid in $1"],["^送你多 (\\d+) 組$","$1 extra trios for you"],["^還剩 (\\d+) 組，剩越多星星越多。$","$1 trios left. More left, more stars."],["^(組數用完了|疊過紅線了)，還差這些：$","$T1. Still needed:"],["^打敗「(.+)」$","Beat $T1"],["^用時 (\\d+) 秒。2 分鐘內 3 顆星，3 分半內 2 顆星。$","$1 s. Under 2 min: 3 stars. Under 3.5 min: 2 stars."],["^一共 (\\d+) 組珠子可以用$","You have $1 trios"],["^突襲：每 (\\d+) 組會掉下一排珠子$","Raid: a row drops every $1 trios"],["^‹\\s+(.+?)\\s+›$","‹  $T1  ›"],["^(\\d+)\\. (.+)$","$1. $T2"],["^已拿到 (\\d+) / (\\d+) 顆星$","$1 / $2 stars"],["^電腦 · (.+)$","CPU · $T1"],["^闖關 (\\d+) · (.+)$","Rival $1 · $T2"],["^教學 (.+)$","Learn $1"],["^解題 (.+)$","Puzzle $1"],["^剩 (\\d+) 秒$","$1 s left"],["^排出「(.+)」$","Build a $T1"],["^放在白圈，(.+)$","Use the white rings. $T1"],["^剩 (\\d+) 組$","$1 trios left"],["^消掉了，但不是「(.+)」$","Cleared, but not a $T1"],["^還沒排出「(.+)」$","Not a $T1 yet"],["^第 (\\d+) 題完成，一共解開 (\\d+) / (\\d+) 題。$","Puzzle $1 done. Solved $2 / $3."],["^第 (\\d+) 題(，已完成)?$","Puzzle $1"],["^用指定的珠子排出造型。已解開 (\\d+) / (\\d+) 題。$","Build the shape with the beads you get. Solved $1 / $2."],["^分數 (\\d+)，今天最高 (\\d+)。排出造型 (\\d+) 次，連續挑戰 (\\d+) 天。$","Score $1, best today $2. Shapes: $3. Day streak: $4."],["^分數 (\\d+)\\s+最佳 (\\d+)$","Score $1 · Best $2"],["^你的分數 (\\d+)$","Your score $1"],["^打贏「(.+)」！$","You beat $T1!"],["^「(.+)」贏了$","$T1 wins"],["^用時 (?:(\\d+) 分 )?(\\d+) 秒。90 秒內 3 顆星，3 分鐘內 2 顆星。$","Time $M1$2 s. Under 90 s: 3 stars. Under 3 min: 2 stars."],["^下一關：(.+)$","Next: $T1"],["^排出 (\\d+) 次(.+)$","Build $1 × $T2"],["^打贏(.+)$","Beat $T1"],["^解開 (\\d+) 題$","Solve $1 puzzles"],["^達成成就：(.+)$","Award: $L1"],["^已達成 (\\d+) / (\\d+) 個$","$1 / $2 earned"],["^目前：(.+)$","Now: $T1"],["^進不了房間：(.+)。請稍後再試。$","Couldn't enter: $T1. Please try again."],["^你和「(.+)」：你 (\\d+) 勝，對方 (\\d+) 勝$","You vs $1: $2 – $3"],["^目前戰績：你 (\\d+) 勝，對方 (\\d+) 勝$","Record: you $1 – $2 rival"],["^「(.+)」已經準備好了！(按.+)?$","$1 is ready! Tap I'm ready to start."],["^「(.+)」還在看上一局的結果，等對方按「再來一局」。$","$1 is still on the results screen."],["^你準備好了，等「(.+)」也按下「準備好了」。$","You're ready. Waiting for $1."],["^「(.+)」已加入。.+$","$1 joined. Both tap I'm ready to start."],["^(花環|疊塔|長虹)(?:・(花環|疊塔|長虹))?！$","$T1!"],["^珠珠六連 (\\S+) 今日挑戰：(\\d+) 分！.+$","Bead Six daily run $1: $2 points! Everyone gets the same beads today. Your turn."],["^來玩珠珠六連！點開就能跟我對戰，房間碼 (.+)$","Play Bead Six with me! Tap to join, room code $1"],["^來玩珠珠六連！$","Come play Bead Six!"]].map(([a,b])=>[new RegExp(a),b]);
 function tr(s){
   if(LANG!=='en'||!/[\u4e00-\u9fff？]/.test(s))return s;const t=s.trim();if(EN[t])return s.replace(t,()=>EN[t]);
   for(const[r,o]of ENR){const m=t.match(r);if(m)return o.replace(/\$([TLM]?)(\d)/g,(_,k,i)=>{const v=m[i]||'';return k==='T'?tr(v):k==='L'?v.split('、').map(tr).join(', '):k==='M'?(v?v+' min ':''):v})}
@@ -398,7 +410,7 @@ function shape(cells){
 function groups(g){
   const seen=new Set,out=[];
   for(let r=0;r<RN;r++)for(let X=r&1;X<XW;X+=2){
-    const b=g[r][X];if(!b||seen.has(r*XW+X))continue;
+    const b=g[r][X];if(!b||b.c<0||seen.has(r*XW+X))continue;
     const c=b.c,cells=[],st=[[r,X]];seen.add(r*XW+X);
     while(st.length){
       const[a,x]=st.pop();cells.push([a,x]);
@@ -425,7 +437,7 @@ function step(g){
 function topRow(g){for(let r=RN-1;r>=0;r--)for(let X=r&1;X<XW;X+=2)if(g[r][X])return r;return -1}
 const rotR=c=>[c[1],c[2],c[0]], rotL=c=>[c[2],c[0],c[1]];
 let rand=Math.random;
-const rp=()=>[0,0,0].map(()=>rand()*NCOL|0);
+const rp=()=>[0,0,0].map(()=>rand()*nc()|0);
 
 /* ---------- CPU evaluation ---------- */
 function sim(g,X,b,keep){
@@ -434,11 +446,11 @@ function sim(g,X,b,keep){
   for(const[r,x,c]of cellsAt(n.r,n.X,b))h[r][x]={c};
   settle(h);
   let atk=0,cl=0,ch=0,s;
-  while((s=step(h))){ch++;atk+=s.atk*(1+.5*(ch-1));cl+=s.kill.length;for(const[r,x]of s.kill)h[r][x]=null;settle(h)}
+  while((s=step(h))){ch++;atk+=s.atk*(1+.5*(ch-1));cl+=s.kill.length;if(keep&&keep.n)advAdd(keep.n,h,s);for(const[r,x]of s.kill)h[r][x]=null;const k=crack(h,s.kill);cl+=k.length*4;if(keep&&keep.n)for(const q of k)keep.n[q[2]===-2?'t':'i']++;settle(h)}
   let top=-1,adj=0;
   for(let r=0;r<RN;r++)for(let x=r&1;x<XW;x+=2){
     const b=h[r][x];if(!b)continue;top=Math.max(top,r);
-    for(const[dr,dx]of[[0,2],[1,-1],[1,1]]){const rr=r+dr,xx=x+dx;if(valid(rr,xx)&&h[rr][xx]&&h[rr][xx].c===b.c)adj++}
+    for(const[dr,dx]of[[0,2],[1,-1],[1,1]]){const rr=r+dr,xx=x+dx;if(b.c>=0&&valid(rr,xx)&&h[rr][xx]&&h[rr][xx].c===b.c)adj++}
   }
   if(keep)keep.h=h;
   return atk*25+cl*2+adj*1.3-top*top*.45-(top>=LIM?1e6:0)-(top>=LIM-2?250:0);
@@ -449,7 +461,7 @@ function potential(g,fav){
   const open=(r,x)=>{for(let k=r+1;k<Math.min(RN,r+4);k++)for(const d of[-1,0,1])if(valid(k,x+d)&&g[k][x+d])return false;return true};
   for(let r=0;r<LIM-2;r++)for(let X=0;X<XW;X++)for(const T of TPL){
     let col=-1,n=0,ok=true;const miss=[];
-    for(const[a,b]of T.o){const rr=r+a,xx=X+b;if(!valid(rr,xx)||rr>=LIM-1){ok=false;break}const o=g[rr][xx];if(!o){if(miss.push([rr,xx])>3){ok=false;break}continue}if(col>=0&&o.c!==col){ok=false;break}col=o.c;n++}
+    for(const[a,b]of T.o){const rr=r+a,xx=X+b;if(!valid(rr,xx)||rr>=LIM-1){ok=false;break}const o=g[rr][xx];if(!o){if(miss.push([rr,xx])>3){ok=false;break}continue}if(o.c<0||col>=0&&o.c!==col){ok=false;break}col=o.c;n++}
     if(!ok||n<3||n>5||!miss.every(q=>open(q[0],q[1])))continue;
     const v=(n===5?60:n===4?30:9)*(T.t===fav?1.7:1)*(SH[T.t].v/26);
     if(!(best[col]>=v))best[col]=v;
@@ -475,11 +487,12 @@ let mode='cpu',diff=1,run=false,paused=false,elapsed=0,P=[],over=false,snd=true;
 const cv1=$('cv1'),cv2=$('cv2'),nx=$('nx');
 function mkP(cpu,cv){return{g:newGrid(),pc:null,nx:rp(),st:'idle',t:0,pend:0,pq:[],sentL:[],ch:0,sc:0,cpu,cv,lock:0,plan:null,at:0,gd:false,fx:[],kill:null,dead:false,soft:false,sent:0,parts:[],rings:[],shake:0,flash:null}}
 const opp=p=>P.find(q=>q!==p)||null;
-const speed=()=>puz?0:Math.min(3,.55+elapsed*.006);
+const speed=()=>puz?0:adv&&!adv.L.vs?.55+adv.L.f*(1+Math.min(60,elapsed)*.004):Math.min(3,.55+elapsed*.006);
 
 function spawn(p){
   if(tut&&p===P[0]&&tut.n++>=0&&p.st!=='idle'){tutCheck(p);return}
   if(puz&&p===P[0]&&p.st!=='idle'){pzCheck(p);return}
+  if(adv&&!adv.L.vs&&p.st!=='idle'&&advTurn(p))return;
   p.pc=mkPiece(p.nx);p.nx=rp();p.lock=0;p.gd=false;p.ch=0;p.gk=null;
   if(landing(p.g,8,0)<0){lose(p);return}
   p.st='fall';
@@ -649,14 +662,14 @@ function garbage(p,one){
     if(q.t==='n')break;
     if(q.t==='line'){
       const gid=++uid;let k=0;
-      for(const r of[16,15])for(let X=r&1;X<XW&&k<q.n;X+=2){if(p.g[r][X])continue;const b=mk(Math.random()*NCOL|0);b.gid=gid;b.stk=false;b.px=X;b.py=r+up+wave*2.4;b.hold=H;p.g[r][X]=b;k++}
+      for(const r of[16,15])for(let X=r&1;X<XW&&k<q.n;X+=2){if(p.g[r][X])continue;const b=mk(Math.random()*nc()|0);b.gid=gid;b.stk=false;b.px=X;b.py=r+up+wave*2.4;b.hold=H;p.g[r][X]=b;k++}
       takePend(p,Math.max(k,Math.min(q.n,19)));budget-=19;
     }else{
       const P2=GPAT[q.t],hex=q.t==='ring';
       let X0=hex?2+2*(Math.random()*7|0):2*(Math.random()*8|0);
       if(hex){let best=1e9;for(let x=2;x<=14;x+=2){const h=p.g.map(r=>r.map(o=>o?{...o}:o)),id=-1;let ok=0;for(const[dr,dx]of P2.c){const r=14+dr,X=x+dx;if(valid(r,X)&&!h[r][X]){h[r][X]={c:0,gid:id,stk:dr===2};ok++}}if(ok<6)continue;settle(h);let top=0;for(let r=0;r<RN;r++)for(let X=0;X<XW;X++){const o=h[r][X];if(o&&o.gid===id)top=Math.max(top,r)}const sc=top+Math.random()*.9;if(sc<best){best=sc;X0=x}}}
       const gid=++uid;let k=0;
-      for(const[dr,dx]of P2.c){if(k>=q.n)break;const r=14+dr,X=X0+dx;if(!valid(r,X)||p.g[r][X])continue;const b=mk(Math.random()*NCOL|0);b.gid=gid;b.stk=hex&&dr===2;b.px=X;b.py=r+up+wave*2.6;b.hold=H;p.g[r][X]=b;k++}
+      for(const[dr,dx]of P2.c){if(k>=q.n)break;const r=14+dr,X=X0+dx;if(!valid(r,X)||p.g[r][X])continue;const b=mk(Math.random()*nc()|0);b.gid=gid;b.stk=hex&&dr===2;b.px=X;b.py=r+up+wave*2.6;b.hold=H;p.g[r][X]=b;k++}
       if(!k)break;
       const t=Math.min(q.n,P2.c.length);takePend(p,t);budget-=t;
     }
@@ -670,7 +683,7 @@ function garbage(p,one){
     if(!free.length)break;
     free.sort(()=>Math.random()-.5);
     const k=Math.min(n,free.length);
-    for(let i=0;i<k;i++){const b=mk(Math.random()*NCOL|0);b.px=free[i];b.py=17.5+wave*1.7+Math.random()*.6;p.g[16][free[i]]=b}
+    for(let i=0;i<k;i++){const b=mk(Math.random()*nc()|0);b.px=free[i];b.py=17.5+wave*1.7+Math.random()*.6;p.g[16][free[i]]=b}
     n-=k;wave++;settle(p.g);
   }
   if(p.pq.length&&p.pq[0].t==='n'&&budget<=0){}
@@ -696,6 +709,7 @@ function upd(p,dt){
       if(sh){p.hl={s:s.hl,t:0};p.pb=s;p.cut={txt:s.names.map(n=>SH[n].n).join('・')+'！',t:-.55};p.cutN=(p.cutN||0)+1;p.em={k:s.names[0],c:s.ncol[0],t:-.65}}else p.pn=s;
       if(sh)p.made=(p.made||[]).concat(s.names);
       if(p===P[0]&&!p.cpu&&!tut){save.ct.ball+=s.kill.length;for(const n of s.names)save.ct[n]++;if(s.names.length>1)save.ct.dbl++;}
+      if(adv&&p===P[0]){advAdd(adv.n,p.g,s);advTip()}
       if(p===P[0])vib(sh?25:20);
       if(!sh)attack(p,s);return}
     if(p.pend>0&&!p.gd&&!(performance.now()-(p.pq[0].b||0)<FLY*1000+250)){p.gd=true;p.gbud=40;p.st='garb';p.t=0;return}
@@ -705,13 +719,14 @@ function upd(p,dt){
     p.t-=dt;if(p.t>0)return;
     if(p.gbud>0&&p.pq.length&&garbage(p,true)){p.t=GAP;return}
     p.st='settle';p.t=.05;
+  }else if(p.st==='party'){p.t-=dt;if(p.t<=0)advParty(p)
   }else if(p.st==='spawn'){
     p.t-=dt;if(p.t<=0){spawn(p);if(p.pc)p.pc.born=0}
   }else if(p.st==='clear'){
     p.t-=dt;if(p.pn&&p.t<=.3){const q=p.pn;p.pn=null;puff(p,q)}
     if(p.pb&&p.t<=BOOM){const q=p.pb;p.pb=null;burst(p,q);attack(p,q);if(p===P[0])vib([30,30,90])}
     if(p.t>0)return;p.hl=null;
-    p.kill.forEach(([r,x])=>{p.g[r][x]=null});p.kill=null;settle(p.g);p.st='settle';p.t=.05;
+    const K=p.kill;p.kill.forEach(([r,x])=>{p.g[r][x]=null});p.kill=null;if(adv&&!adv.L.vs){advCrack(p,K);advTip()}settle(p.g);p.st='settle';p.t=.05;
   }
 }
 function move(p,d){
@@ -744,6 +759,7 @@ function cpuAct(p,dt){
 }
 function lose(p){
   if(p.dead)return;
+  if(adv&&!adv.L.vs&&!over&&advDone()){advWin(p);return}
   p.dead=true;p.st='dead';p.pc=null;
   if(over)return;
   if(mode==='online'&&p===P[0])pushNet(true);
@@ -752,11 +768,11 @@ function lose(p){
   else if(p===P[0])endGame(false);
 }
 function endGame(win,left){
-  const tm=elapsed,LD=lad,who=P[0];
+  const tm=elapsed,LD=lad,who=P[0],A=adv;
   over=true;musStop();if(mode==='online')pushNet(true);
   setTimeout(()=>{
-    if(P[0]!==who||!$('menu').hidden)return;
-    run=false;
+    if(P[0]!==who||adv!==A||!$('menu').hidden)return;
+    run=false;if(A){advRes(win,A,tm);return}
     const me=P[0];
     if(mode==='solo'){
       let best=0;try{best=+localStorage.getItem('zz6best')||0;if(me.sc>best){localStorage.setItem('zz6best',me.sc);best=me.sc}}catch(e){best=Math.max(best,me.sc)}
@@ -780,7 +796,7 @@ function endGame(win,left){
       else if(id){const r=save.rec[id]=recOf(id,net.oppName)||{w:0,l:0};r.n=net.oppName;win?r.w++:r.l++;keepSave();$('resP').textContent='你和「'+net.oppName+'」：你 '+r.w+' 勝，對方 '+r.l+' 勝'}
     }
     sfx(win?'win':'lose');
-    $('result').hidden=false;$('bAgain').textContent=LD>=0&&win&&LD<FOE.length-1?'下一關：'+FOE[LD+1].n:'再來一局';$('bLad').hidden=LD<0;if(mode==='online')onPeers();
+    $('result').hidden=false;$('bAgain').textContent=LD>=0&&win&&LD<FOE.length-1?'下一關：'+FOE[LD+1].n:'再來一局';$('bLad').hidden=LD<0;$('bLad').textContent='看所有關卡';if(mode==='online')onPeers();
     keepSave();badge();
   },900);
 }
@@ -810,11 +826,11 @@ function applyTheme(){const t=TH[opt.theme],B=document.body.style;opt.eye=opt.th
   try{for(const k in cache)delete cache[k];drawLogo()}catch(e){}}
 $('oHand').onclick=()=>{opt.hand=(opt.hand+1)%3;showOpt()};
 showOpt();
-const hm=p=>lad>=0?1:(opt.hand===1&&p===P[0])||(opt.hand===2&&p===P[1])?1.5:1;
+const hm=p=>lad>=0||adv?1:(opt.hand===1&&p===P[0])||(opt.hand===2&&p===P[1])?1.5:1;
 
 /* ---------- 存檔 ---------- */
-const save={lad:[],rec:{},tut:0,pz:[],day:{},ct:{ring:0,pyr:0,line:0,ball:0,dbl:0},bad:[]};
-try{const o=JSON.parse(localStorage.getItem('zz6save')||'{}');if(Array.isArray(o.lad))save.lad=o.lad.slice(0,FOE.length).map(v=>Math.max(0,Math.min(3,v|0)));if(o.rec&&typeof o.rec==='object')save.rec=o.rec;save.tut=o.tut|0;if(Array.isArray(o.pz))save.pz=[...new Set(o.pz.filter(i=>i>=0&&i<100))];if(o.day&&typeof o.day==='object')save.day=o.day;if(o.ct)for(const k in save.ct)save.ct[k]=+o.ct[k]||0;if(Array.isArray(o.bad))save.bad=o.bad}catch(e){}
+const save={adv:[],af:null,lad:[],rec:{},tut:0,pz:[],day:{},ct:{ring:0,pyr:0,line:0,ball:0,dbl:0},bad:[]};
+try{const o=JSON.parse(localStorage.getItem('zz6save')||'{}');if(Array.isArray(o.adv))save.adv=o.adv.slice(0,120).map(v=>Math.max(0,Math.min(3,v|0)));if(Array.isArray(o.af))save.af=[o.af[0]|0,o.af[1]|0];if(Array.isArray(o.lad))save.lad=o.lad.slice(0,FOE.length).map(v=>Math.max(0,Math.min(3,v|0)));if(o.rec&&typeof o.rec==='object')save.rec=o.rec;save.tut=o.tut|0;if(Array.isArray(o.pz))save.pz=[...new Set(o.pz.filter(i=>i>=0&&i<100))];if(o.day&&typeof o.day==='object')save.day=o.day;if(o.ct)for(const k in save.ct)save.ct[k]=+o.ct[k]||0;if(Array.isArray(o.bad))save.bad=o.bad}catch(e){}
 function keepSave(){try{localStorage.setItem('zz6save',JSON.stringify(save))}catch(e){}}
 const starRow=n=>[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'">★</i>').join('');
 
@@ -850,6 +866,165 @@ function showLad(){
   const n=L.querySelector('.now');if(n)n.scrollIntoView({block:'center'});
 }
 
+/* ---------- 闖關地圖：120 關，8 個世界，每 5 關對打一次 ---------- */
+// 目標 b顆數 c指定顏色 x任一造型 r花環 p疊塔 l長虹 s星星 t石頭 i冰塊；條件 h開場高度 n顏色數 k幾組突襲一次 f落下加快；V對打
+const WORLD=[['新芽果園','先熱身，熟悉消除和造型'],['圓圓池塘','把困住的星星救出來'],['豆豆田','田裡有石頭，在旁邊消除就會碎'],['疊塔山','阿塔的地盤，多練疊塔'],['彩虹谷','小心突襲，每隔幾組會掉下一排'],['花環花園','天冷結冰了，在旁邊消除就會融化'],['閃電峽谷','落下越來越快'],['珠王城','所有考驗一起來']];
+const ASPEC=('b12 n4|c12 h1 n4|x1 h2 n4|b36 h2 n4|V|c14 c14 h2 n4|p1 h2 n4|b60 h3 n4|l1 h2 n4|V|c15 c15 c15 h3 n4|x2 h3 n4|r1 h3 n4|b80 h3 n4|V|'
++'s3 h2 n4|s5 h2 n4|s4 c15 h2 n4|x2 s3 h3 n4|V|s6 h3 n4|c20 c20 h3 n4|s6 x1 h3|b60 h3|V|s7 h4|c15 c15 s4 h3|p1 s5 h3|s9 h4|V|'
++'t3 h2 n4|t5 h2 n4|t5 c15 h3 n4|t6 s3 h3 n4|V|t6 h3|b70 h3|t5 x2 h3|t8 h4|V|t6 s5 h4|c18 c18 t4 h3|l1 t6 h4|t10 h4|V|'
++'p1 h2|c20 c20 h3|p1 t6 h3|s8 h4|V|p2 h3|x2 s5 h4|t10 s3 h4|p2 t5 h4|V|c16 c16 c16 h4|p2 s6 h4|r1 p1 h4|p3 h4|V|'
++'b50 h2 k6|l1 h3 k7|s6 h3 k6|t6 h3 k6|V|l1 c12 h3|c20 c20 h3 k6|s5 t5 h3 k6|x3 h3 k6|V|l1 p1 h3 k6|t10 h4 k7|l1 s5 h4|b100 h3 k5|V|'
++'i4 h2|i6 h3|i6 c15 h3|r1 i4 h3|V|i8 h4|r1 s5 h4|i6 t5 h4|r2 h3|V|i8 h3 k6|x3 i5 h4|r1 i6 t4 h4|r1 s6 h4|V|'
++'b60 h3 f1|s7 h4 f1.2|i8 h4 f1.2|x2 t5 h3 f1.4|V|c20 c20 h3 f1.5|p1 l1 h4 f1.4|t10 h3 k6 f1.5|i6 s6 h4 f1.6|V|x3 h4 k6 f1.7|r1 t6 h4 f1.7|l1 i8 h4 f1.8|c16 c16 c16 h4 f2|V|'
++'t6 i6 h4|s6 h4 k5|r1 p1 h3|c20 c20 i6 h4 k6|V|x3 t8 h5|s10 h5 f1.3|t8 i8 h5 k7|r2 t5 h4|V|p2 s4 h4|i10 s5 h5 k6|x3 s3 h4 k5|r1 p1 t6 h4 f1.3|V').split('|');
+const AMV=[12,28,17,16,0,30,22,20,29,0,32,26,36,25,0,21,26,30,22,0,24,37,44,21,0,31,47,36,25,0,12,12,27,23,0,18,25,27,19,0,42,41,48,21,0,20,44,24,40,0,30,27,31,28,0,35,38,37,38,0,18,44,44,18,0,43,34,37,41,0,48,25,48,26,0,16,14,28,29,0,17,41,16,44,0,23,33,30,32,0,22,38,23,20,0,34,48,22,35,0,37,27,46,32,0,23,33,40,29,0,29,23,22,39,0,32,32,37,23,0];
+const AN=ASPEC.length,GSH={r:'ring',p:'pyr',l:'line'};
+let adv=null,advGo=null;
+const nc=()=>adv&&adv.L.n||NCOL;
+function advLv(i){
+  const q=ASPEC[i],w=i/15|0,j=i%15,L={i,w,j,g:[],h:0,n:NCOL,k:0,f:0,mv:AMV[i]||30};
+  if(q==='V'){ // 同一位對手一個世界遇到三次，一次比一次認真
+    const s=(j-4)/5,F=FOE[w],k=Math.min(1,(w*3+s*1.6)/24.2),m=(a,b)=>a+(b-a)*k;
+    L.vs={n:F.n,c:F.c,face:F.face,s,d:F.d,noise:15+100*(1-k)**1.5,delay:m(.6,.2),pot:m(0,.6),fav:F.fav};return L}
+  const R=rng('zz6adv'+i),cs=[0,1,2,3,4];let ci=0;
+  for(const t of q.split(' ')){const v=+t.slice(1);if(/[hnkf]/.test(t[0]))L[t[0]]=v;else L.g.push({k:t[0],n:v})}
+  cs.length=L.n;for(let a=cs.length-1;a>0;a--){const b=R()*(a+1)|0;[cs[a],cs[b]]=[cs[b],cs[a]]}
+  for(const g of L.g)if(g.k==='c')g.c=cs[ci++];
+  return L;
+}
+function advBoard(L){ // 每一關開場的樣子固定，重玩也一樣
+  const g=newGrid(),R=rng('zz6brd'+L.i),kind=R()*5|0,cell=[];if(!L.h)return g;
+  const top=X=>{const m=Math.abs(X-9)/9;return L.h-1+[0,m*2.6-1.3,1.3-m*2.6,(X>9?1:-1)*(m*1.4),Math.sin(X*.7)*1.3][kind]};
+  for(let r=0;r<LIM-4;r++)for(let X=r&1;X<XW;X+=2)if(r<=top(X)+.01)g[r][X]=mk(0);
+  settle(g);
+  for(let r=0;r<RN;r++)for(let X=r&1;X<XW;X+=2)if(g[r][X])cell.push([r,X]);
+  for(const[r,X]of cell)g[r][X].c=-9;
+  for(const[r,X]of cell){const o=g[r][X];for(let t=0;t<12;t++){o.c=R()*L.n|0;const seen=new Set([r*XW+X]),st=[[r,X]];while(st.length){const[a,b]=st.pop();for(const[dr,dx]of NB){const y=a+dr,x=b+dx,k=y*XW+x;if(valid(y,x)&&!seen.has(k)&&g[y][x]&&g[y][x].c===o.c){seen.add(k);st.push([y,x])}}}if(seen.size<4)break}}
+  const pick=(f)=>{for(let t=0;t<400;t++){const q=cell[R()*cell.length|0],o=g[q[0]][q[1]];if(o.c>=0&&!o.star&&f(q))return o}return null};
+  for(const q of L.g)if('sti'.includes(q.k)){let n=0;for(let a=0;a<q.n;a++){const o=pick(([r])=>q.k!=='s'||r<L.h-1||a%3===2);if(!o)break;n++;if(q.k==='s')o.star=1;else if(q.k==='t')o.c=-2;else{o.ic=o.c;o.c=-3}}q.n=n}
+  for(const[r,X]of cell){const o=g[r][X];o.px=X;o.py=r}
+  return g;
+}
+// 石頭跟冰塊：旁邊有珠子消除，石頭就碎掉，冰塊就融化變回珠子
+function crack(g,kill){
+  const hit=new Set,out=[];
+  for(const[r,x]of kill)for(const[a,b]of NB){const o=valid(r+a,x+b)&&g[r+a][x+b];if(o&&o.c<-1)hit.add((r+a)*XW+x+b)}
+  for(const k of hit){const r=k/XW|0,x=k%XW,o=g[r][x];out.push([r,x,o.c]);if(o.c===-2)g[r][x]=null;else{const n={...o,c:o.ic};delete n.ic;g[r][x]=n}}
+  return out;
+}
+const advNew=()=>({b:0,c:[0,0,0,0,0],x:0,r:0,p:0,l:0,s:0,t:0,i:0});
+function advAdd(n,g,s){for(const[r,x]of s.kill){const o=g[r][x];if(!o)continue;n.b++;if(o.c>=0)n.c[o.c]++;if(o.star)n.s++}for(const t of s.names){n.x++;n[{ring:'r',pyr:'p',line:'l'}[t]]++}}
+const advLeft=(q,n)=>Math.max(0,q.n-(q.k==='c'?n.c[q.c]:n[q.k]));
+const advDone=()=>!!adv&&adv.L.g.length>0&&adv.L.g.every(q=>!advLeft(q,adv.n));
+const advStar=(L,used,mv)=>{const k=(mv-used)/mv;return k>=.25?3:k>=.1?2:1};
+function advIcon(cv,q,s){
+  const k=2,x=(cv.width=cv.height=s*k,cv.getContext('2d')),S=s*k;cv.style.width=cv.style.height=s+'px';
+  if(q.k==='c')x.drawImage(spr(q.c,S),0,0);
+  else if(q.k==='b'){const z=S*.56;x.drawImage(spr(3,z),S*.22,0);x.drawImage(spr(0,z),0,S*.42);x.drawImage(spr(2,z),S*.44,S*.42)}
+  else if(q.k==='t')x.drawImage(stoneSpr(S),0,0);
+  else if(q.k==='i')x.drawImage(iceSpr(1,S),0,0);
+  else if(q.k==='s')star5(x,S/2,S/2,S*.46);
+  else{x.fillStyle=getComputedStyle(document.body).getPropertyValue('--gold')||'#e2c486';const D=(a,b,r)=>{x.beginPath();x.arc(S*a,S*b,S*r,0,7);x.fill()};
+    if(q.k==='r')for(let i=0;i<6;i++)D(.5+.33*Math.cos(i*Math.PI/3),.5+.33*Math.sin(i*Math.PI/3),.15);
+    if(q.k==='p')[[.18,.8],[.5,.8],[.82,.8],[.34,.52],[.66,.52],[.5,.24]].forEach(([a,b])=>D(a,b,.15));
+    if(q.k==='l')for(let i=0;i<6;i++)D(.1+i*.16,.9-i*.16,.09);
+    if(q.k==='x'){for(let i=0;i<6;i++)D(.5+.38*Math.cos(i*Math.PI/3),.5+.38*Math.sin(i*Math.PI/3),.11);x.font='800 '+S*.5+"px 'Baloo 2',sans-serif";x.textAlign='center';x.textBaseline='middle';x.fillText('?',S*.5,S*.54)}}
+}
+function star5(x,cx,cy,R){x.save();x.lineJoin='round';x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?R*.5:R;x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}x.closePath();x.strokeStyle='#7a4a00';x.lineWidth=R*.28;x.stroke();x.fillStyle='#ffd84a';x.fill();x.restore()}
+function stoneSpr(s){
+  s=Math.max(4,Math.round(s));const k='stone_'+s;if(cache[k])return cache[k];const cv=document.createElement('canvas');cv.width=cv.height=s;const x=cv.getContext('2d');x.scale(s/2,s/2);x.translate(1,1);
+  const P=[[-.55,-.72],[.2,-.88],[.78,-.5],[.92,.18],[.55,.78],[-.2,.9],[-.8,.55],[-.93,-.1]];x.lineJoin='round';x.beginPath();P.forEach(q=>x.lineTo(...q));x.closePath();
+  const g=x.createLinearGradient(-.5,-.9,.5,.9);g.addColorStop(0,'#c3c0b8');g.addColorStop(.5,'#8f8c86');g.addColorStop(1,'#5f5d5a');x.fillStyle=g;x.fill();x.strokeStyle='#3f3d3b';x.lineWidth=.1;x.stroke();
+  x.strokeStyle='rgba(40,38,36,.6)';x.lineWidth=.09;x.lineCap='round';x.beginPath();x.moveTo(.1,-.8);x.lineTo(-.12,-.3);x.lineTo(.22,.05);x.lineTo(-.02,.5);x.moveTo(-.12,-.3);x.lineTo(-.55,-.1);x.moveTo(.22,.05);x.lineTo(.65,.2);x.stroke();
+  return cache[k]=cv;
+}
+function iceSpr(c,s){
+  s=Math.max(4,Math.round(s));const k='ice'+c+'_'+s;if(cache[k])return cache[k];const cv=document.createElement('canvas');cv.width=cv.height=s;const x=cv.getContext('2d'),z=s*.7;x.globalAlpha=.75;x.drawImage(spr(c,z),(s-z)/2,(s-z)/2,z,z);x.globalAlpha=1;
+  x.scale(s/2,s/2);x.translate(1,1);x.beginPath();for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;x.lineTo(Math.cos(a)*1.02,Math.sin(a)*.95)}x.closePath();
+  const g=x.createLinearGradient(-.6,-.9,.6,.9);g.addColorStop(0,'rgba(235,250,255,.8)');g.addColorStop(.45,'rgba(150,210,240,.38)');g.addColorStop(1,'rgba(190,232,255,.7)');x.fillStyle=g;x.fill();x.strokeStyle='#e8f8ff';x.lineWidth=.12;x.lineJoin='round';x.stroke();
+  x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=.1;x.lineCap='round';x.beginPath();x.moveTo(-.55,-.1);x.lineTo(-.2,-.5);x.moveTo(-.4,.2);x.lineTo(.05,-.32);x.stroke();
+  return cache[k]=cv;
+}
+function starSpr(c,s){s=Math.max(4,Math.round(s));const k='star'+c+'_'+s;if(cache[k])return cache[k];const cv=document.createElement('canvas');cv.width=cv.height=s;const x=cv.getContext('2d');x.drawImage(spr(c,s),0,0);star5(x,s*.5,s*.52,s*.31);return cache[k]=cv}
+const ballSpr=(b,S)=>b.c===-2?stoneSpr(S):b.c===-3?iceSpr(b.ic,S):b.star?starSpr(b.c,S):spr(b.c,S);
+
+function advChips(box,L,n,s){
+  box.innerHTML='';for(const q of L.g){const e=document.createElement('i'),c=document.createElement('canvas'),b=document.createElement('u'),v=n?advLeft(q,n):q.n;advIcon(c,q,s||26);e.className='chip'+(v?'':' ok');b.textContent=v?v:'✓';e.append(c,b);box.appendChild(e)}
+}
+function advTip(){
+  const A=adv;if(!A||A.L.vs)return;const left=A.mv-A.used,rk=A.L.k?A.L.k-A.used%A.L.k:0,key=left+'|'+rk+'|'+A.L.g.map(q=>advLeft(q,A.n)).join();if(A.key===key)return;A.key=key;
+  $('tipT').textContent='剩 '+left+' 組';$('tipT').style.color=left<=3?'#ff7a6b':'';advChips($('tipM'),A.L,A.n);
+  if(rk){const e=document.createElement('i');e.className='chip rd';e.textContent=rk===1?'突襲來了':'突襲 '+rk;$('tipM').appendChild(e)}
+}
+function advStart(i){
+  const L=advLv(i),h=save.af&&save.af[0]===i?Math.min(4,save.af[1]/3|0):0,A={L,n:advNew(),used:0,mv:L.mv+5*h,h};
+  if(L.vs){advGo=A;L.vs.delay*=1+.35*h;L.vs.noise+=12*h;start('cpu',1);P[1].ai=L.vs;plan(P[1])}
+  else{const g=advBoard(L);advGo=A;start('solo',0);P[0].g=g;P[0].gk=null;advTip();openTip()}
+  $('modeTag').textContent='第 '+(i+1)+' 關';if(L.vs)$('oppName').textContent=L.vs.n;
+  if(h)toast(L.vs?'對手有點累了，動作變慢':'送你多 '+5*h+' 組');
+}
+function advTurn(p){ // 放完一組、全部停下來之後；回傳 true 表示這關結束了
+  adv.used++;advTip();
+  if(advDone()){advWin(p);return true}
+  if(adv.used>=adv.mv){adv.why='組數用完了';p.st='idle';endGame(false);return true}
+  if(adv.L.k&&adv.used%adv.L.k===adv.L.k-1){addPend(p,'line',10,Math.random()*nc()|0);p.pq[p.pq.length-1].b-=5000}
+  return false;
+}
+function advWin(p){over=true;p.pc=null;p.st='party';p.t=.25;sfx('go')}
+function advParty(p){ // 過關慶祝：剩下的珠子一排一排收走
+  const r=topRow(p.g);if(r<0){p.st='idle';endGame(true);return}
+  for(let X=0;X<XW;X++){const o=p.g[r][X];if(!o)continue;p.g[r][X]=null;for(let i=0;i<4;i++)part(p,X,r,o.c<0?-3:o.c,1)}
+  sfx('lit'+Math.min(5,r));p.t=.09;
+}
+function advCrack(p,kill){
+  const h=crack(p.g,kill);if(!h.length)return;
+  for(const[r,x,c]of h){adv.n[c===-2?'t':'i']++;for(let i=0;i<9;i++)part(p,x,r,-3,.8)}
+  sfx('slam');
+}
+function advRes(win,A,tm){
+  const i=A.L.i,V=A.L.vs,st=!win?0:V?(tm<=120?3:tm<=210?2:1):advStar(A.L,A.used,A.mv),first=win&&!save.adv[i];
+  if(win){save.adv[i]=Math.max(save.adv[i]||0,st);if(save.af&&save.af[0]===i)save.af=null}else save.af=[i,save.af&&save.af[0]===i?save.af[1]+1:1];
+  keepSave();closeTip();A.win=win;$('resStar').innerHTML=win?starRow(st):'';$('bResShare').hidden=true;
+  $('resT').textContent=win?(i===AN-1?'全部過關！':i%15===14&&first?'世界過關！':V?'打贏「'+V.n+'」！':'過關！'):'再試一次';
+  $('resP').textContent=win?(V?'用時 '+Math.round(tm)+' 秒。2 分鐘內 3 顆星，3 分半內 2 顆星。':'還剩 '+(A.mv-A.used)+' 組，剩越多星星越多。'):V?'「'+V.n+'」贏了':(A.why||'疊過紅線了')+'，還差這些：';
+  if(!win&&!V){const b=document.createElement('div');b.className='chips';advChips(b,{g:A.L.g.filter(q=>advLeft(q,A.n))},A.n,34);$('resP').appendChild(b)}
+  sfx(win?'win':'lose');$('bAgain').textContent=win?(i<AN-1?'下一關':'看地圖'):'再試一次';$('bLad').textContent='看地圖';$('bLad').hidden=win&&i===AN-1;$('result').hidden=false;badge();
+}
+const GTXT={b:'消除任何顏色的珠子',c:'消除指定的顏色',x:'排出造型，哪一種都可以',r:'排出花環',p:'排出疊塔',l:'排出長虹',s:'救出星星：把有星星的珠子消掉',t:'敲碎石頭：在石頭旁邊消除',i:'融化冰塊：在冰塊旁邊消除'};
+function advCard(i){
+  ['menu','result','ladder'].forEach(k=>$(k).hidden=true);const L=advLv(i),V=L.vs,B=$('advG');if(!V)advBoard(L);
+  $('advT').textContent='第 '+(i+1)+' 關';$('advS').innerHTML=starRow(save.adv[i]||0);B.innerHTML='';
+  const row=(c,t,n)=>{const e=document.createElement('div');e.className='gl';const s=document.createElement('span');s.textContent=t;e.append(c,s);if(n!=null){const b=document.createElement('b');b.textContent=n;e.appendChild(b)}B.appendChild(e)};
+  if(V){const c=document.createElement('canvas');drawFace(c,V);c.style.width=c.style.height='64px';row(c,'打敗「'+V.n+'」');$('advM').textContent=['先跟你玩玩看','這次會認真一點','使出全力了'][V.s]}
+  else{for(const q of L.g){const c=document.createElement('canvas');advIcon(c,q,40);row(c,GTXT[q.k],q.n)}$('advM').textContent='一共 '+L.mv+' 組珠子可以用'}
+  $('advX').textContent=L.k?'突襲：每 '+L.k+' 組會掉下一排珠子':L.f?'這關落下比較快':'';
+  $('advOv').hidden=false;$('bAdvGo').onclick=()=>{$('mapOv').hidden=true;advStart(i)};
+}
+function advCur(){let i=0;while(i<AN-1&&save.adv[i])i++;return i}
+const AXY=j=>.5+.3*Math.sin(j*.9),AST=88,AHD=112;
+function showMap(at){
+  ['menu','result','ladder','advOv','pauseOv'].forEach(k=>$(k).hidden=true);$('mapOv').hidden=false;
+  const S=$('mapS'),W=Math.min(S.clientWidth||innerWidth,520),cur=advCur();S.innerHTML='';let now=null;
+  $('mapT').textContent=save.adv.reduce((a,b)=>a+(b||0),0)+' / '+AN*3;
+  for(let w=WORLD.length-1;w>=0;w--){ // 最下面是第 1 關，越往上越難
+    const H=15*AST+AHD,D=document.createElement('section');D.className='wd';D.style.cssText='height:'+H+'px;width:'+W+'px;--wc:'+COL[FOE[w].c][1];const Y=j=>H-AHD-14-j*AST-AST/2+20;
+    let d='';for(let j=0;j<=15;j+=.1)d+=(d?'L':'M')+(AXY(w*15+j)*W).toFixed(1)+' '+Y(j).toFixed(1);
+    D.innerHTML='<svg width="'+W+'" height="'+H+'" aria-hidden="true"><path d="'+d+'"/></svg>';
+    for(let a=0;a<7;a++){const j=1+a*2,x=AXY(w*15+j)>.5?.13:.87,c=document.createElement('canvas');c.className='dc';c.width=c.height=96;c.getContext('2d').drawImage(spr((w+a)%5,96),0,0);c.style.cssText='left:'+(x*W+(a%3-1)*12)+'px;top:'+Y(j)+'px';D.appendChild(c)}
+    const hd=document.createElement('div');hd.className='wh';hd.innerHTML='<b></b><small></small>';hd.firstChild.textContent=WORLD[w][0];hd.lastChild.textContent=WORLD[w][1];D.appendChild(hd);
+    for(let j=0;j<15;j++){const i=w*15+j,V=ASPEC[i]==='V',got=save.adv[i]||0,open=i<=cur,b=document.createElement('button');
+      b.className='nd'+(got?' ok':'')+(i===cur&&!got?' now':'')+(V?' vs':'')+(j===14?' bs':'');b.disabled=!open;b.dataset.lv=i;b.style.left=AXY(i)*W+'px';b.style.top=Y(j)+'px';b.setAttribute('aria-label','第 '+(i+1)+' 關');
+      if(V){const c=document.createElement('canvas');drawFace(c,{...FOE[w]});if(!open)c.style.filter='grayscale(1) brightness(.6)';b.appendChild(c)}
+      const n=document.createElement('em');n.textContent=i+1;b.appendChild(n);if(got){const s=document.createElement('span');s.className='st';s.innerHTML=starRow(got);b.appendChild(s)}
+      b.onclick=()=>advCard(i);D.appendChild(b);if(i===(at!=null?at:cur))now=b}
+    S.appendChild(D);
+  }
+  if(now)S.scrollTop=now.parentNode.offsetTop+now.offsetTop-S.clientHeight*.55;
+}
+$('bMapX').onclick=()=>{$('mapOv').hidden=true;$('menu').hidden=false};
+$('bAdvX').onclick=()=>{$('advOv').hidden=true;if($('mapOv').hidden)showMap()};
+let mapW=0;addEventListener('resize',()=>{if(!$('mapOv').hidden&&innerWidth!==mapW){mapW=innerWidth;showMap()}});
+
 /* ---------- 互動教學 ---------- */
 let tut=null;
 const TUT=[
@@ -873,7 +1048,7 @@ function tutCheck(p){
   if(!T.ok(p)){const i=tut.i;tutStep(i);$('tipT').textContent='再試一次';return}
   if(tut.i<TUT.length-1){tutStep(tut.i+1);sfx('go');return}
   run=false;musStop();$('tip').hidden=true;tut=null;save.tut=1;keepSave();
-  $('resT').textContent='學會了！';$('resP').textContent='造型一共三種：花環、疊塔、長虹。去闖關試試看吧。';$('resStar').innerHTML='';$('bAgain').textContent='再練一次';$('bLad').hidden=false;$('result').hidden=false;lad=-2;sfx('win');
+  $('resT').textContent='學會了！';$('resP').textContent='造型一共三種：花環、疊塔、長虹。去闖關試試看吧。';$('resStar').innerHTML='';$('bAgain').textContent='再練一次';$('bLad').hidden=false;$('bLad').textContent='去闖關地圖';$('result').hidden=false;lad=-2;sfx('win');
 }
 
 /* ---------- 解題 ---------- */
@@ -910,8 +1085,8 @@ function showPz(){
   $('pzSum').textContent='用指定的珠子排出造型。已解開 '+save.pz.length+' / '+PZ.length+' 題。';
   const n=L.querySelector('.now');if(n)n.scrollIntoView({block:'center'});
 }
-function closeTip(){document.body.classList.remove('tp','pz1');$('tip').hidden=true;$('tipC').hidden=true;$('bTipH').hidden=$('bTipR').hidden=true}
-function openTip(){$('tip').hidden=false;document.body.classList.add('tp');document.body.classList.toggle('pz1',!!puz&&PZ[puz.i].p.length===1);fit();requestAnimationFrame(fit)}
+function closeTip(){document.body.classList.remove('tp','pz1','av');$('tipT').style.color='';$('tip').hidden=true;$('tipC').hidden=true;$('bTipH').hidden=$('bTipR').hidden=true}
+function openTip(){$('tip').hidden=false;document.body.classList.add('tp');document.body.classList.toggle('pz1',!!puz&&PZ[puz.i].p.length===1);document.body.classList.toggle('av',!!adv);fit();requestAnimationFrame(fit)}
 
 /* ---------- 今日挑戰：同一天大家拿到的珠子順序都一樣 ---------- */
 const DLEN=120;
@@ -941,7 +1116,8 @@ const BAD=[
  ['踏出第一步','打贏小芽',s=>s.lad[0]?1:0,1],['挑戰珠王','打贏珠王',s=>s.lad[7]?1:0,1],
  ['滿天星','闖關拿滿 24 顆星',s=>s.lad.reduce((a,b)=>a+(b||0),0),24],
  ['動動腦','解開 10 題',s=>s.pz.length,10],['解題高手','解開 50 題',s=>s.pz.length,50],['百題達成','解開 100 題',s=>s.pz.length,100],
- ['天天報到','連續挑戰 7 天',s=>s.day.n||0,7],['好對手','和朋友連線打完 10 場',s=>Object.values(s.rec).reduce((a,r)=>a+(r.w|0)+(r.l|0),0),10]];
+ ['天天報到','連續挑戰 7 天',s=>s.day.n||0,7],['好對手','和朋友連線打完 10 場',s=>Object.values(s.rec).reduce((a,r)=>a+(r.w|0)+(r.l|0),0),10],
+ ['出發了','闖過第 15 關',s=>s.adv[14]?1:0,1],['半山腰','闖過第 60 關',s=>s.adv[59]?1:0,1],['登頂','闖過第 120 關',s=>s.adv[119]?1:0,1],['摘星人','闖關地圖拿 200 顆星',s=>s.adv.reduce((a,b)=>a+(b||0),0),200]];
 function badge(){
   const nw=[];BAD.forEach((b,i)=>{if(!save.bad.includes(i)&&b[2](save)>=b[3]){save.bad.push(i);nw.push(b[0])}});
   if(nw.length){keepSave();toast('達成成就：'+nw.join('、'))}
@@ -958,13 +1134,13 @@ function showBad(){
 
 /* ---------- start ---------- */
 function start(m,d,l,rd){
-  puz=null;rand=rd||Math.random;daily=rd?{}:null;closeTip();$('bResShare').hidden=true;
+  adv=advGo;advGo=null;puz=null;rand=rd||Math.random;daily=rd?{}:null;closeTip();$('bResShare').hidden=true;
   lad=l==null?-1:l;tut=null;$('tip').hidden=true;
   mode=m;diff=d||0;over=false;paused=false;elapsed=0;
   P=[mkP(false,cv1)];
   if(m==='cpu'){P.push(mkP(true,cv2));if(lad>=0)P[1].ai=FOE[lad]}
   if(m==='online')P.push(mkP(false,cv2));
-  ['menu','lobby','wait','result','pauseOv','ladder','pzOv','badOv'].forEach(i=>$(i).hidden=true);
+  ['menu','lobby','wait','result','pauseOv','ladder','pzOv','badOv','mapOv','advOv'].forEach(i=>$(i).hidden=true);
   $('oppBox').hidden=m==='solo';
   $('modeTag').textContent=m==='solo'?'單人練習':m==='cpu'?lad>=0?'闖關 '+(lad+1)+' · '+FOE[lad].n:'電腦 · '+['簡單','普通','困難'][diff]:'連線';
   $('oppName').textContent=m==='online'?(net.oppName||'對手'):lad>=0?FOE[lad].n:'電腦';
@@ -1131,7 +1307,7 @@ function drawBoard(p,remote){
       ctx.globalAlpha=1;
     }else{
       const q=b.sq||0, sw=S*(1+.14*q), shh=S*(1-.16*q), yy=b.dy?sy(b.py-b.dy):y;
-      ctx.drawImage(spr(p.dead?-1:b.c,S),x-sw/2,yy+S/2-shh,sw,shh);
+      ctx.drawImage(p.dead?spr(-1,S):ballSpr(b,S),x-sw/2,yy+S/2-shh,sw,shh);
       if(b.die<0){const k=Math.max(0,Math.min(1,(b.die+SHT-BOOM-b.lt)/.12)),pp=1+.18*Math.max(0,1-Math.abs(b.die+SHT-BOOM-b.lt-.08)/.1);if(k>0){ctx.globalAlpha=k*(E?.72:.88);ctx.fillStyle=COL[b.c][0];ctx.beginPath();ctx.arc(x,y,S*.48*pp,0,7);ctx.fill();ctx.globalAlpha=1}}
     }
   }
@@ -1319,6 +1495,7 @@ function size(cv,w,h){cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math
 const AR=15.6/10.4;
 function fit(){
   const land=innerWidth>innerHeight&&innerWidth>=520;
+  {const inT=!land&&document.body.classList.contains('av')&&!$('tip').hidden,N=document.querySelector('.nxf');if(inT!==(N.parentNode===$('tip'))){if(inT)$('tip').insertBefore(N,$('bTipX'));else document.querySelector('.nxl').after(N);document.body.classList.toggle('nxt',inT)}}
   document.body.classList.toggle('land',land);if(land){document.body.classList.remove('stk','ovl');$('oppBox').style.cssText=''}
   const solo=mode==='solo';
   const cs=getComputedStyle($('app')),IH=innerHeight-Math.max(0,parseFloat(cs.paddingTop)-4)-(parseFloat(cs.paddingBottom)||0);
@@ -1352,7 +1529,7 @@ function fit(){
     }
     const avH=IH-$('top').offsetHeight-$('pad').offsetHeight-16-($('tip').hidden?0:$('tip').offsetHeight+8);
     const avW=Math.min(innerWidth,760)-24;
-    const bh=avH-$('side').offsetHeight-8;
+    const bh=avH-($('side').offsetHeight?$('side').offsetHeight+8:0);
     if(solo){w1=Math.max(120,Math.min(avW,bh/AR))}
     else{w1=(avW-8)/2;w2=w1;const k=Math.min(1,bh/(w1*AR),(bh-18)/(w2*AR));w1*=k;w2*=k}
     $('side').style.width=(solo?w1:w1+w2+8)+'px';
@@ -1528,12 +1705,12 @@ function togglePause(){
 }
 $('bPause').onclick=togglePause;
 $('bResume').onclick=()=>{paused=false;$('pauseOv').hidden=true};
-$('bQuit').onclick=()=>{$('pauseOv').hidden=true;paused=false;if(mode==='online'){lose(P[0])}else{run=false;over=true;toMenu()}};
-function toMenu(){run=false;musStop();tut=null;puz=null;daily=null;closeTip();['lobby','wait','result','pauseOv','ladder','pzOv','badOv'].forEach(i=>$(i).hidden=true);$('menu').hidden=false;if(net.room)leaveRoom()}
+$('bQuit').onclick=()=>{$('pauseOv').hidden=true;paused=false;if(mode==='online'){lose(P[0])}else{const A=adv;run=false;over=true;toMenu();if(A)showMap(A.L.i)}};
+function toMenu(){run=false;musStop();tut=null;puz=null;adv=null;daily=null;closeTip();['lobby','wait','result','pauseOv','ladder','pzOv','badOv','mapOv','advOv'].forEach(i=>$(i).hidden=true);$('menu').hidden=false;if(net.room)leaveRoom()}
 document.querySelectorAll('[data-cpu]').forEach(b=>b.onclick=()=>start('cpu',+b.dataset.cpu));
 $('bSolo').onclick=()=>start('solo',0);
-$('bLadder').onclick=$('bLad').onclick=()=>{initAudio();showLad()};$('bLadBack').onclick=()=>{$('ladder').hidden=true;$('menu').hidden=false};
-$('bTut').onclick=()=>tutStep(0);$('bTipX').onclick=()=>{const z=puz;toMenu();if(z)showPz()};
+$('bLadder').onclick=()=>{initAudio();showMap()};$('bFoe').onclick=()=>{initAudio();showLad()};$('bLad').onclick=()=>{if(lad>=0){showLad();return}const A=adv;toMenu();showMap(A&&!A.win?A.L.i:null)};$('bLadBack').onclick=()=>{$('ladder').hidden=true;$('menu').hidden=false};
+$('bTut').onclick=()=>tutStep(0);$('bTipX').onclick=()=>{const z=puz,A=adv;toMenu();if(z)showPz();if(A)showMap(A.L.i)};
 $('bTipR').onclick=()=>{if(puz)pzStart(puz.i)};$('bTipH').onclick=()=>{if(puz)pzHint()};
 $('bPz').onclick=()=>{initAudio();showPz()};$('bPzBack').onclick=()=>{$('pzOv').hidden=true;$('menu').hidden=false};
 $('bDay').onclick=dailyStart;$('bBad').onclick=showBad;$('bBadBack').onclick=()=>{$('badOv').hidden=true;$('menu').hidden=false};
@@ -1542,6 +1719,7 @@ $('bMenu').onclick=toMenu;
 $('bAgain').onclick=()=>{
   $('result').hidden=true;
   if(mode==='online'){showWait();return}
+  if(adv){const A=adv,i=A.L.i;if(!A.win)advStart(i);else if(i<AN-1){toMenu();showMap(i+1);advCard(i+1)}else{toMenu();showMap()}return}
   if(lad===-2){tutStep(0);return}
   if(lad===-3){const i=puz.i;if(i<PZ.length-1)pzStart(i+1);else showPz();return}
   if(daily){dailyStart();return}
