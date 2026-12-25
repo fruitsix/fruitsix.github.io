@@ -130,12 +130,23 @@ body.ovl #oppBox{position:absolute;opacity:.9;transition:opacity .2s;pointer-eve
 body.ovl #oppName{position:absolute;left:4px;top:2px;font-size:12px}
 .chip{font-style:normal;display:inline-flex;align-items:center;gap:3px;margin-right:9px;vertical-align:middle}.chip u{text-decoration:none;font-weight:800;font-size:19px;color:var(--ink)}.chip canvas{flex:none}.chip.ok u{color:var(--tl)}.chip.rd{font-weight:800;color:#ff8a7a;font-size:15px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}body.av #tip{padding-top:5px;padding-bottom:5px}body.av #tip b{line-height:1.3}body.nxt #side{display:none}body.nxt #tip .nxf{flex:none;margin:0;padding:2px 4px}body.av #tipM{display:flex;flex-wrap:wrap;align-items:center;min-height:28px}
 .gl{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 12px;margin:8px 0;border-radius:14px;border:1px solid var(--line);background:var(--glass)}.gl canvas{flex:none}.gl span{flex:1;font-size:16px;font-weight:700}.gl b{font-size:26px;color:var(--gold)}#advM{font-size:17px;font-weight:700;color:var(--ink)}#advX{color:#ff8a7a;font-weight:700;min-height:0}#advX:empty{display:none}
-#mapOv{padding:0;flex-direction:column;align-items:stretch;justify-content:flex-start;background:var(--deep)}#mapH{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 14px) 8px calc(env(safe-area-inset-left) + 14px);border-bottom:1px solid var(--line)}#mapH b{flex:1;font-size:22px;color:var(--h1,#fff)}#mapH span{font-weight:800;color:var(--gold);font-size:18px;white-space:nowrap}
-#mapS{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:env(safe-area-inset-bottom)}.wd{position:relative;margin:0 auto;overflow:hidden}.wd::before{content:'';position:absolute;inset:0;background:var(--wc);opacity:.1}.wd svg{position:absolute;inset:0}.wd path{fill:none;stroke:var(--wc);stroke-width:9;stroke-linecap:round;stroke-dasharray:0 17;opacity:.55}
-.dc{position:absolute;width:48px;height:48px;transform:translate(-50%,-50%);opacity:.3}.wh{position:absolute;left:0;right:0;bottom:0;height:92px;padding:12px 16px;text-align:center;background:var(--card,#2b2163);border-top:4px solid var(--wc);border-bottom:1px solid var(--line)}.wh b{display:block;font-size:22px;color:var(--ink)}.wh small{font-size:15px;color:var(--mut)}
-.nd{position:absolute;width:58px;height:58px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--line);background:var(--alt,#352878);color:var(--ink);font:inherit;font-size:20px;font-weight:800;cursor:pointer;padding:0;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.3)}.nd em{font-style:normal}.nd:disabled{color:var(--mut);cursor:default;background:var(--card,#2b2163);box-shadow:none}.nd.ok{background:var(--big,#22b8ac);color:var(--bigink,#06201f);border-color:transparent}
-.nd.vs{width:66px;height:66px;background:none!important;border:0;box-shadow:none}.nd.bs{width:82px;height:82px}.nd.vs canvas{width:100%;height:100%;grid-area:1/1}.nd.vs em{position:absolute;right:-8px;top:-4px;min-width:30px;padding:0 5px;border-radius:12px;background:var(--card,#2b2163);border:1px solid var(--line);color:var(--ink);font-size:15px}.nd .st{position:absolute;left:50%;top:calc(100% - 7px);transform:translateX(-50%);font-size:16px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-@media(max-height:480px){#advOv .card{max-width:560px;padding:12px 18px}#advOv h2{font-size:28px;float:left}#advS{font-size:28px;text-align:right}#advG{clear:both;display:flex;gap:8px;flex-wrap:wrap}#advG .gl{flex:1 1 220px;margin:4px 0;min-height:48px}#advOv .bt{display:grid;grid-template-columns:2fr 1fr;gap:8px}#advOv p{margin:3px 0}#advOv .big{margin:4px 0;min-height:48px}}
+#mapOv{padding:0;flex-direction:column;align-items:stretch;justify-content:flex-start;background:var(--deep);-webkit-backdrop-filter:none;backdrop-filter:none}#mapH{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 14px) 8px calc(env(safe-area-inset-left) + 14px);background:var(--card,#2b2163);box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:2}#mapH .sel{flex:1;min-width:0;font-size:18px}#mapH .sel::after{content:' ▾';color:var(--gold)}#mapH span{font-weight:800;color:var(--gold);font-size:19px;white-space:nowrap}
+#mapS{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;position:relative}.wd{position:relative;margin:0 auto;overflow:hidden}.art{position:absolute;left:0;top:0;width:100%;height:100%}
+.wh{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:min(86%,360px);min-height:84px;padding:9px 14px 10px;text-align:center;background:#fffaf0;color:#4a3a2a;border-radius:20px;border:4px solid var(--wc);box-shadow:0 6px 0 rgba(30,20,50,.22),0 12px 22px rgba(20,15,45,.25);z-index:1}.wh small{display:block;font-size:13px;font-weight:700;color:var(--wc)}.wh b{display:block;font-size:22px;line-height:1.2}.wh span{font-size:14px;color:#7a6a58}
+.nd{position:absolute;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.75),rgba(255,255,255,0) 42%),var(--nc);color:#fff;font:inherit;font-size:21px;font-weight:800;text-shadow:0 2px 3px rgba(20,15,40,.55);cursor:pointer;padding:0;display:grid;place-items:center;box-shadow:0 5px 0 rgba(30,20,50,.32),0 9px 14px rgba(20,15,45,.3)}.nd em{font-style:normal;line-height:1}.nd:active:not(:disabled){transform:translate(-50%,-46%)}
+.nd.lk{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.4),rgba(255,255,255,0) 42%),#9aa0b4;border-color:#dfe3ec;color:#f4f6fb;cursor:default}.nd.hd:not(.lk){background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.7),rgba(255,255,255,0) 42%),#b0489c}.nd.hd::before{content:'難';position:absolute;top:-13px;right:-11px;width:25px;height:25px;border-radius:50%;background:#7a2a72;border:2px solid #fff;font-size:13px;line-height:21px;text-align:center}html[lang=en] .nd.hd::before{content:'!'}
+.nd.vs{width:76px;height:76px;background:radial-gradient(circle,#fff8e4 58%,#ffd45e 60%)}.nd.vs.lk{background:radial-gradient(circle,#e6e8ef 58%,#b9bfce 60%)}.nd.vs.lk canvas{filter:grayscale(1);opacity:.55}.nd.bs{width:96px;height:96px}.nd.vs canvas:not(.pin){width:100%;height:100%;grid-area:1/1}.nd.vs em{position:absolute;right:-12px;top:-8px;min-width:34px;padding:4px 6px;border-radius:13px;background:#fff;color:#5a4632;text-shadow:none;font-size:15px;box-shadow:0 2px 5px rgba(20,15,45,.35)}
+.nd .st{position:absolute;left:50%;top:calc(100% - 9px);transform:translateX(-50%);font-size:18px;letter-spacing:-1px;line-height:1;text-shadow:none;padding:2px 6px 3px;border-radius:11px;background:rgba(45,32,70,.72)}.nd .st i.on{color:#ffd84a}.nd .st i{color:#c9c4da}
+.pin{position:absolute;left:50%;bottom:calc(100% - 6px);width:44px;height:44px;margin-left:-22px;filter:drop-shadow(0 4px 4px rgba(20,15,45,.4));animation:pn 1.1s ease-in-out infinite;pointer-events:none}@keyframes pn{50%{transform:translateY(-9px)}}
+.nd.now::after{content:'';position:absolute;inset:-12px;border-radius:50%;border:5px solid #ffd84a;animation:np 1.3s ease-in-out infinite}@keyframes np{50%{transform:scale(1.12);opacity:.45}}
+.ban{position:relative;margin:-22px -22px 10px;height:128px;overflow:hidden;border-radius:25px 25px 0 0}.ban canvas{position:absolute;left:0;top:0;width:100%;height:130px;object-fit:cover}.ban::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,45,.05) 30%,rgba(20,18,45,.62))}.ban h2,.ban small{position:absolute;left:22px;z-index:1;margin:0!important;text-shadow:0 2px 6px rgba(10,8,30,.6)}.ban h2{bottom:30px;font-size:36px!important;color:#fff!important;-webkit-text-fill-color:#fff!important}.ban small{bottom:11px;font-size:15px;font-weight:700;color:#fff}#advOv.hd .ban small{color:#ffc4f0}
+#resC{display:block;width:calc(100% + 44px);height:96px;object-fit:cover;margin:-22px -22px 12px;border-radius:25px 25px 0 0}
+.bigst.pop i{display:inline-block;animation:sp .5s cubic-bezier(.2,1.7,.4,1) backwards}.bigst.pop i:nth-child(1){animation-delay:.25s}.bigst.pop i:nth-child(2){animation-delay:.5s}.bigst.pop i:nth-child(3){animation-delay:.75s}@keyframes sp{from{transform:scale(0) rotate(-120deg);opacity:0}}
+.cf{position:fixed;top:-20px;width:10px;height:15px;border-radius:3px;z-index:6;pointer-events:none;animation:cf 2.5s linear forwards}@keyframes cf{to{transform:translateY(108vh) rotate(900deg);opacity:.7}}
+#regL{display:grid;gap:10px;margin:10px 0}.rg{position:relative;height:84px;border-radius:18px;border:3px solid #fff;overflow:hidden;padding:0;font:inherit;text-align:left;cursor:pointer;color:#fff}.rg canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.rg span{position:absolute;inset:0;padding:14px 16px;background:linear-gradient(90deg,rgba(20,18,45,.66),rgba(20,18,45,.05))}.rg b{display:block;font-size:21px}.rg small{font-size:14px;font-weight:700;color:#ffe59a}.rg.lk canvas{filter:grayscale(.9) brightness(.75)}.rg.lk{border-color:var(--line);cursor:default}
+body.scn #top h1{color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 2px 5px rgba(15,12,40,.6)}body.scn #top h1 small{-webkit-text-fill-color:#fff;font-size:15px}body.scn .ib,body.scn .box,body.scn #tip{background:var(--card,#2b2163);border-color:rgba(255,255,255,.35);box-shadow:0 4px 0 rgba(15,12,40,.28)}body.scn #pad button{border-color:rgba(255,255,255,.35)}body.scn #oppName{color:#fff;text-shadow:0 1px 4px #000}
+body:has(#menu:not([hidden])) #app{visibility:hidden}#menu{background:rgba(16,18,40,.22);-webkit-backdrop-filter:none;backdrop-filter:none}#bLadder{position:relative;display:block;width:100%;height:104px;margin:10px 0;padding:0;border:4px solid #fff;border-radius:22px;overflow:hidden;cursor:pointer;font:inherit;color:#fff;text-align:left;box-shadow:0 5px 0 rgba(20,15,45,.35)}#bLadder:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(20,15,45,.35)}#bLadder canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#bLadder::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,45,.68),rgba(20,18,45,.08))}#bLadder b,#bLadder small{position:relative;z-index:1;display:block;padding-left:18px;text-shadow:0 2px 5px rgba(10,8,30,.6)}#bLadder b{font-size:27px;line-height:1.25}#bLadder small{font-size:16px;font-weight:700;color:#ffe59a}
+@media(max-height:480px){#advOv .card{max-width:560px;padding:12px 18px}#advOv .ban{height:62px;margin:-12px -18px 4px}#advOv .ban h2{font-size:26px!important;bottom:16px}#advOv .ban small{left:auto;right:18px;bottom:20px}#advS{font-size:24px;line-height:1.1}#resC{display:none}#advG{display:flex;gap:8px;flex-wrap:wrap}#advG .gl{flex:1 1 220px;margin:4px 0;min-height:48px}#advOv .bt{display:grid;grid-template-columns:2fr 1fr;gap:8px}#advOv p{margin:3px 0}#advOv .big{margin:4px 0;min-height:48px}}
 .nd.now::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:4px solid var(--gold);animation:np 1.3s ease-in-out infinite}@keyframes np{50%{transform:scale(1.1);opacity:.5}}
 </style>
 <script>if(/github\.io$|^localhost$/.test(location.hostname)){document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="珠珠六連"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#15171f">');if('serviceWorker'in navigator&&!window.Capacitor)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
@@ -171,7 +182,7 @@ body.ovl #oppName{position:absolute;left:4px;top:2px;font-size:12px}
     <canvas id="logo"></canvas>
     <h2>珠珠六連</h2>
     <p id="intro"></p>
-    <button class="big" id="bLadder">闖關地圖</button>
+    <button id="bLadder"><canvas id="ladC"></canvas><b>闖關地圖</b><small id="ladN"></small></button>
     <button class="big hot" id="bOnline">和朋友連線對戰</button>
     <div class="row two"><button class="big alt" id="bDay">今日挑戰</button><button class="big alt" id="bPz">解題 100 關</button></div>
     <div class="row"><button class="big alt" id="bTut">教學</button><button class="big alt" id="bSolo">練習</button><button class="big alt" id="bBad">成就</button></div>
@@ -215,8 +226,9 @@ body.ovl #oppName{position:absolute;left:4px;top:2px;font-size:12px}
 </div>
 
 
-<div class="ov" id="mapOv" hidden><div id="mapH"><button class="mini" id="bMapX">返回</button><b>闖關地圖</b><span><i style="font-style:normal">★</i> <i id="mapT" style="font-style:normal"></i></span></div><div id="mapS"></div></div>
-<div class="ov" id="advOv" hidden><div class="card"><h2 id="advT"></h2><div id="advS" class="st bigst"></div><div id="advG"></div><p id="advM"></p><p id="advX"></p><div class="bt"><button class="big" id="bAdvGo">開始</button><button class="big alt" id="bAdvX">返回</button></div></div></div>
+<div class="ov" id="mapOv" hidden><div id="mapH"><button class="mini" id="bMapX">返回</button><button class="sel" id="bMapR"></button><span><i style="font-style:normal">★</i> <i id="mapT" style="font-style:normal"></i></span></div><div id="mapS"></div></div>
+<div class="ov" id="regOv" hidden><div class="card"><h2>選大陸</h2><div id="regL"></div><button class="big alt" id="bRegX">返回</button></div></div>
+<div class="ov" id="advOv" hidden><div class="card pic"><div class="ban"><canvas id="advC"></canvas><h2 id="advT"></h2><small id="advW"></small></div><div id="advS" class="st bigst"></div><div id="advG"></div><p id="advM"></p><p id="advX"></p><div class="bt"><button class="big" id="bAdvGo">開始</button><button class="big alt" id="bAdvX">返回</button></div></div></div>
 <div class="ov" id="ladder" hidden>
   <div class="card">
     <h2>8 位對手</h2>
@@ -259,6 +271,7 @@ body.ovl #oppName{position:absolute;left:4px;top:2px;font-size:12px}
 
 <div class="ov" id="result" hidden>
   <div class="card">
+    <canvas id="resC" hidden></canvas>
     <h2 id="resT">你贏了！</h2>
     <div id="resStar" class="st bigst"></div>
     <p id="resP"></p>
@@ -296,7 +309,7 @@ function mvApply(code){
     const L=localStorage,num=(v,hi)=>Math.max(0,Math.min(hi,Math.floor(+v)||0)),arr=v=>Array.isArray(v)?v:[],ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
     const A=ob(JSON.parse(L.getItem('zz6save')||'{}')),B=ob(q.s),ids=(k,hi)=>[...new Set([...arr(A[k]),...arr(B[k])].filter(i=>Number.isInteger(i)&&i>=0&&i<hi))];
     A.lad=Array.from({length:Math.min(8,Math.max(arr(A.lad).length,arr(B.lad).length))},(_,i)=>Math.max(num(arr(A.lad)[i],3),num(arr(B.lad)[i],3)));
-    A.adv=Array.from({length:Math.min(120,Math.max(arr(A.adv).length,arr(B.adv).length))},(_,i)=>Math.max(num(arr(A.adv)[i],3),num(arr(B.adv)[i],3)));A.pz=ids('pz',100);A.bad=ids('bad',40);A.tut=Math.max(num(A.tut,9),num(B.tut,9));
+    A.adv=Array.from({length:Math.min(12000,Math.max(arr(A.adv).length,arr(B.adv).length))},(_,i)=>Math.max(num(arr(A.adv)[i],3),num(arr(B.adv)[i],3)));A.pz=ids('pz',100);A.bad=ids('bad',40);A.tut=Math.max(num(A.tut,9),num(B.tut,9));
     const ca=ob(A.ct),cb=ob(B.ct);A.ct={};for(const k of['ring','pyr','line','ball','dbl'])A.ct[k]=Math.max(num(ca[k],1e9),num(cb[k],1e9));
     const da=ob(A.day),db=ob(B.day),ok=/^\d{4}-\d\d?-\d\d?$/;A.day=da;
     if(ok.test(db.d)){if(!da.d||db.d>da.d)A.day={d:db.d,best:num(db.best,1e9),n:num(db.n,9999)};else if(db.d===da.d)A.day={d:da.d,best:Math.max(num(da.best,1e9),num(db.best,1e9)),n:Math.max(num(da.n,9999),num(db.n,9999))}}
@@ -314,8 +327,8 @@ let mvDone=0;
 if(/^#mv=/.test(location.hash)){mvDone=mvApply(location.hash)?1:-1;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 try{if(sessionStorage.getItem('zz6mv')){mvDone=1;sessionStorage.removeItem('zz6mv')}}catch(e){}
 let LANG='zh';try{LANG=localStorage.getItem('zz6lang')||((navigator.languages||[navigator.language]).some(l=>/^zh/i.test(l))?'zh':'en')}catch(e){}
-const EN={"組數用完了":"Out of trios","闖關地圖":"Adventure map","挑戰 8 位對手":"Face 8 rivals","8 位對手":"8 rivals","開始":"Start","下一關":"Next level","看地圖":"Back to map","去闖關地圖":"Go to the map","過關！":"Level clear!","世界過關！":"World clear!","突襲來了":"Raid now!","對手有點累了，動作變慢":"Your rival is tired and slows down","先跟你玩玩看":"Just warming up","這次會認真一點":"More serious this time","使出全力了":"Full power","這關落下比較快":"Beads fall faster here","消除任何顏色的珠子":"Clear beads of any colour","消除指定的顏色":"Clear this colour","排出造型，哪一種都可以":"Build any special shape","排出花環":"Build a Wreath","排出疊塔":"Build a Tower","排出長虹":"Build a Rainbow","救出星星：把有星星的珠子消掉":"Free the stars: clear beads with a star","敲碎石頭：在石頭旁邊消除":"Break stones: clear beads next to them","融化冰塊：在冰塊旁邊消除":"Melt ice: clear beads next to it","新芽果園":"Sprout Orchard","先熱身，熟悉消除和造型":"Warm up with clears and shapes","圓圓池塘":"Round Pond","把困住的星星救出來":"Free the trapped stars","豆豆田":"Bean Field","田裡有石頭，在旁邊消除就會碎":"Clear next to stones to break them","疊塔山":"Tower Hill","阿塔的地盤，多練疊塔":"Time to practise Towers","彩虹谷":"Rainbow Valley","小心突襲，每隔幾組會掉下一排":"Watch out for raids every few trios","花環花園":"Wreath Garden","天冷結冰了，在旁邊消除就會融化":"Clear next to ice to melt it","閃電峽谷":"Lightning Canyon","落下越來越快":"Beads fall faster and faster","珠王城":"King's Castle","所有考驗一起來":"Everything at once","出發了":"On the road","闖過第 15 關":"Clear level 15","半山腰":"Halfway up","闖過第 60 關":"Clear level 60","登頂":"Summit","闖過第 120 關":"Clear level 120","摘星人":"Star catcher","闖關地圖拿 200 顆星":"Earn 200 stars on the map","珠珠六連":"Bead Six","提示":"Hint","重來":"Retry","離開":"Quit","下一個":"Next","分數":"Score","電腦":"CPU","三個一組的珠子往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的珠子會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of beads and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","三個一組的水果往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的水果會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of fruit and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","三個一組的花磚往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的花磚會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of tiles and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","三個一組的貓咪往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的貓咪會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of cats and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","闖關（8 位對手）":"Challengers (8 rivals)","和朋友連線對戰":"Play a friend online","今日挑戰":"Daily run","解題 100 關":"100 puzzles","教學":"Learn","練習":"Solo","成就":"Awards","快速對戰（電腦）":"Quick match (CPU)","簡單":"Easy","普通":"Normal","困難":"Hard","遊戲設定與音樂":"Settings & music","珠子造型":"Bead style","導引":"Shape guide","不利設定":"Handicap","直式版面":"Portrait layout","操作方式":"Controls","配色":"Theme","背景音樂":"Music","音樂":"Track","試聽":"Play","停止":"Stop","目前：內建音樂":"Now: built-in music","換成我的音樂":"Use my music","用內建音樂":"Use built-in","詳細規則":"Full rules","闖關":"Challengers","返回":"Back","解題":"Puzzles","連線對戰":"Online match","兩支手機打開同一個頁面，輸入同一組房間碼就能對戰。":"Open the game on both phones and enter the same room code.","你的暱稱":"Your nickname","房間碼（4 碼英文或數字）":"Room code (4 letters or digits)","進入房間":"Enter room","產生新房間碼":"New room code","等待對手":"Waiting for rival","把這組房間碼告訴對方：":"Share this room code:","正在連線…":"Connecting…","傳邀請給對方":"Send invite","準備好了":"I'm ready","離開房間":"Leave room","你贏了！":"You win!","你輸了…":"You lose…","再來一局":"Play again","傳成績給朋友":"Share my score","看所有關卡":"All rivals","回到選單":"Main menu","暫停":"Paused","繼續":"Resume","結束這局":"End match","背景音樂開關":"Music on/off","音效開關":"Sound on/off","你的珠槽":"Your board","逆時針旋轉":"Rotate left","左移":"Move left","直接落下":"Drop","右移":"Move right","順時針旋轉":"Rotate right","花環":"Wreath","疊塔":"Tower","長虹":"Rainbow","小芽":"Sprout","剛學會玩，慢慢來":"Just learning, takes it slow","圓圓":"Roly","常常發呆，偶爾會消":"A daydreamer who sometimes clears","豆豆":"Bean","開始懂得排造型了":"Starting to build shapes","阿塔":"Tau","最愛疊塔":"Loves Towers","小虹":"Iris","專門排長虹":"Rainbow specialist","花婆婆":"Granny Bloom","花環高手，一出手就是 36 顆":"Wreath master: 36 beads a hit","閃電":"Bolt","手速飛快，不給你喘氣":"Lightning hands, no mercy","珠王":"Bead King","會多想一步，沒有弱點":"Thinks ahead. No weakness","遊戲結束":"Game over","全部過關！":"All cleared!","差一點，再挑戰一次！":"So close. Try again!","對手離線了，這局不算戰績。":"Your rival went offline. This match doesn't count.","夜灰":"Night","米白":"Cream","墨綠":"Forest","暖棕":"Cocoa","華麗":"Vivid","琉璃珠":"Glass","水果":"Fruit","花磚":"Tiles","貓咪":"Cats","左右並排":"Side by side","上下錯開":"Stacked","我大對手小":"Mine bigger","對手小視窗":"Mini rival","無":"Off","有":"On","我":"Me","對手":"Rival","按鈕":"Buttons","手指滑動":"Swipe","打贏上一關才會出現":"Beat the previous rival to unlock","？？？":"???","先練習移動":"First, move around","按 ‹ › 左右移動，按最旁邊的按鈕旋轉。好了就按中間紅色的「落下」。":"Use ‹ › to move and the outer buttons to rotate. Then press the red drop button.","左右滑動＝移動，點左右半邊＝旋轉，往下快滑＝落下。":"Swipe sideways to move, tap either half to rotate, flick down to drop.","六顆同色相連就消除":"Six linked beads clear","底下已經有 4 顆紅珠。把手上的 2 顆紅珠疊上去，湊滿 6 顆。":"There are 4 red beads below. Add your 2 reds to make 6.","排出造型，就能攻擊":"Build a shape to attack","看虛線圈：再補 2 顆紅珠，就能圍成一圈「花環」。場上的紅珠會全部消除，還會攻擊對手！":"See the dashed circles? Two more reds complete a Wreath. It clears every red bead and attacks your rival!","再試一次":"Try again","學會了！":"You've got it!","造型一共三種：花環、疊塔、長虹。去闖關試試看吧。":"There are three shapes: Wreath, Tower and Rainbow. Go try the challengers.","再練一次":"Practise again","最後一組":"Last trio","只有一組":"Just one trio","排成別的造型了":"That was a different shape","回到開頭，再試一次":"Back to the start. Try again.","疊過紅線了":"Over the line","解開了！":"Solved!","下一題":"Next puzzle","看所有題目":"All puzzles","差一點，再試一次":"So close. Try again","疊太高了，再試一次":"Too high. Try again","今日新紀錄！":"New best today!","時間到":"Time's up","已複製，貼到 LINE 就可以":"Copied. Paste it anywhere","這支手機無法分享":"Sharing isn't available here","初次花環":"First Wreath","花環達人":"Wreath expert","初次疊塔":"First Tower","疊塔達人":"Tower expert","初次長虹":"First Rainbow","長虹達人":"Rainbow expert","清潔隊":"Clean-up crew","一共消除 2000 顆珠子":"Clear 2000 beads in total","一箭雙鵰":"Two at once","同一次消除排出 2 個造型":"Make 2 shapes in one clear","踏出第一步":"First step","挑戰珠王":"King slayer","滿天星":"Starry sky","闖關拿滿 24 顆星":"Collect all 24 stars","動動腦":"Thinker","解題高手":"Puzzle pro","百題達成":"Centurion","天天報到":"Every day","連續挑戰 7 天":"Play 7 daily runs in a row","好對手":"Good rivals","和朋友連線打完 10 場":"Finish 10 online matches","完成":"Done","單人練習":"Solo","連線":"Online","左右滑動＝移動 · 點左/右半邊＝旋轉 · 往下快滑＝落下":"Swipe to move · tap a half to rotate · flick down to drop","開始！":"Go!","夜光":"Night glow","雨天":"Rainy day","木盒":"Music box","我的音樂":"My music","連線對戰不會暫停，對手還在繼續。":"Online matches don't pause. Your rival is still playing.","房間碼已經填好了，按「進入房間」就可以。":"The room code is filled in. Just tap Enter room.","房間碼至少 3 碼。":"The room code needs at least 3 characters.","連線中…":"Connecting…","這個畫面目前無法連線。請用網址打開遊戲（不要直接開檔案）。":"Online play isn't available here. Open the game from its web address.","等待對手準備…":"Waiting for rival…","對手離線":"Rival offline","已進入房間，等對方用同一組房間碼加入…":"You're in. Waiting for your rival to join…","對方準備好了，再來一局！":"Rival is ready. Play again!","這是你自己手機上的另一個頁面，請等對方加入。":"That's another page on your own phone. Waiting for your rival.","未知錯誤":"unknown error","連不上伺服器（網路可能擋住了）":"can't reach the server","語言":"Language","搬進度":"Move progress","複製":"Copy","貼上":"Paste","進度已複製，到新的地方按「貼上」":"Copied. Tap Paste in the new place.","請全選複製這串進度碼":"Select all and copy this code","把進度碼貼在這裡":"Paste your progress code here","這串不是進度碼，請重新複製一次":"That is not a progress code. Copy it again.","進度搬好了！":"Progress moved!","進度沒有搬成功，請再試一次":"Could not move progress. Try again.","玩家":"Player"};
-const ENR=[["^第 (\\d+) 關$","Level $1"],["^突襲 (\\d+)$","Raid in $1"],["^送你多 (\\d+) 組$","$1 extra trios for you"],["^還剩 (\\d+) 組，剩越多星星越多。$","$1 trios left. More left, more stars."],["^(組數用完了|疊過紅線了)，還差這些：$","$T1. Still needed:"],["^打敗「(.+)」$","Beat $T1"],["^用時 (\\d+) 秒。2 分鐘內 3 顆星，3 分半內 2 顆星。$","$1 s. Under 2 min: 3 stars. Under 3.5 min: 2 stars."],["^一共 (\\d+) 組珠子可以用$","You have $1 trios"],["^突襲：每 (\\d+) 組會掉下一排珠子$","Raid: a row drops every $1 trios"],["^‹\\s+(.+?)\\s+›$","‹  $T1  ›"],["^(\\d+)\\. (.+)$","$1. $T2"],["^已拿到 (\\d+) / (\\d+) 顆星$","$1 / $2 stars"],["^電腦 · (.+)$","CPU · $T1"],["^闖關 (\\d+) · (.+)$","Rival $1 · $T2"],["^教學 (.+)$","Learn $1"],["^解題 (.+)$","Puzzle $1"],["^剩 (\\d+) 秒$","$1 s left"],["^排出「(.+)」$","Build a $T1"],["^放在白圈，(.+)$","Use the white rings. $T1"],["^剩 (\\d+) 組$","$1 trios left"],["^消掉了，但不是「(.+)」$","Cleared, but not a $T1"],["^還沒排出「(.+)」$","Not a $T1 yet"],["^第 (\\d+) 題完成，一共解開 (\\d+) / (\\d+) 題。$","Puzzle $1 done. Solved $2 / $3."],["^第 (\\d+) 題(，已完成)?$","Puzzle $1"],["^用指定的珠子排出造型。已解開 (\\d+) / (\\d+) 題。$","Build the shape with the beads you get. Solved $1 / $2."],["^分數 (\\d+)，今天最高 (\\d+)。排出造型 (\\d+) 次，連續挑戰 (\\d+) 天。$","Score $1, best today $2. Shapes: $3. Day streak: $4."],["^分數 (\\d+)\\s+最佳 (\\d+)$","Score $1 · Best $2"],["^你的分數 (\\d+)$","Your score $1"],["^打贏「(.+)」！$","You beat $T1!"],["^「(.+)」贏了$","$T1 wins"],["^用時 (?:(\\d+) 分 )?(\\d+) 秒。90 秒內 3 顆星，3 分鐘內 2 顆星。$","Time $M1$2 s. Under 90 s: 3 stars. Under 3 min: 2 stars."],["^下一關：(.+)$","Next: $T1"],["^排出 (\\d+) 次(.+)$","Build $1 × $T2"],["^打贏(.+)$","Beat $T1"],["^解開 (\\d+) 題$","Solve $1 puzzles"],["^達成成就：(.+)$","Award: $L1"],["^已達成 (\\d+) / (\\d+) 個$","$1 / $2 earned"],["^目前：(.+)$","Now: $T1"],["^進不了房間：(.+)。請稍後再試。$","Couldn't enter: $T1. Please try again."],["^你和「(.+)」：你 (\\d+) 勝，對方 (\\d+) 勝$","You vs $1: $2 – $3"],["^目前戰績：你 (\\d+) 勝，對方 (\\d+) 勝$","Record: you $1 – $2 rival"],["^「(.+)」已經準備好了！(按.+)?$","$1 is ready! Tap I'm ready to start."],["^「(.+)」還在看上一局的結果，等對方按「再來一局」。$","$1 is still on the results screen."],["^你準備好了，等「(.+)」也按下「準備好了」。$","You're ready. Waiting for $1."],["^「(.+)」已加入。.+$","$1 joined. Both tap I'm ready to start."],["^(花環|疊塔|長虹)(?:・(花環|疊塔|長虹))?！$","$T1!"],["^珠珠六連 (\\S+) 今日挑戰：(\\d+) 分！.+$","Bead Six daily run $1: $2 points! Everyone gets the same beads today. Your turn."],["^來玩珠珠六連！點開就能跟我對戰，房間碼 (.+)$","Play Bead Six with me! Tap to join, room code $1"],["^來玩珠珠六連！$","Come play Bead Six!"]].map(([a,b])=>[new RegExp(a),b]);
+const EN={"選大陸":"Choose a land","把寶箱送到最底下":"Bring the chests down","鐵石要在旁邊消除兩次才會碎":"Iron needs two hits","厚冰要消兩次才會融化":"Thick ice needs two hits","炸彈消掉時會炸開附近的珠子":"Bombs blow up nearby beads","藤蔓會長大，快把它弄斷":"Vines grow, so break them fast","花樣混搭，隨機應變":"A mix of everything","星空下的長途旅行":"A long trip under the stars","花海裡藏著各種考驗":"Tests hidden in the flowers","最後的王國，集大成":"The final kingdom","有炸彈：消掉它會炸開附近的珠子":"Bombs here: clear one to blow up nearby beads","送寶箱到最底下：清掉下面的珠子":"Bring chests down: clear what is under them","敲碎鐵石：旁邊消除兩次":"Break iron: clear next to it twice","融化厚冰：旁邊消除兩次":"Melt thick ice: clear next to it twice","清光藤蔓：沒弄斷就會長大":"Clear the vines: they grow if left alone","穿過五大陸":"Five lands","闖過第 600 關":"Clear level 600","千關達人":"Thousand club","闖過第 1000 關":"Clear level 1000","珠珠王":"Bead King","闖過第 1200 關":"Clear level 1200","滿天星斗":"Sky full of stars","闖關地圖拿 1500 顆星":"Earn 1500 stars on the map","果園大陸":"Orchard","海洋大陸":"Ocean","沙漠大陸":"Desert","雪地大陸":"Snowland","火山大陸":"Volcano","森林大陸":"Forest","天空大陸":"Sky","星空大陸":"Space","花海大陸":"Flowerland","珠珠王國":"Kingdom","貝殼沙灘":"Shell Beach","椰子小島":"Coconut Isle","珊瑚灣":"Coral Bay","海星礁岩":"Starfish Reef","鯨魚海峽":"Whale Strait","燈塔岬":"Lighthouse Cape","珍珠海溝":"Pearl Trench","海神宮殿":"Sea King's Palace","仙人掌小徑":"Cactus Trail","駱駝驛站":"Camel Station","小綠洲":"Little Oasis","風沙谷":"Sandstorm Valley","紅石峽":"Red Rock Canyon","海市蜃樓":"Mirage","沙漏神殿":"Hourglass Temple","金字塔頂":"Pyramid Peak","初雪村":"First Snow Village","冰湖":"Ice Lake","雪松林":"Snowy Pines","雪人廣場":"Snowman Square","暖爐小屋":"Fireplace Cabin","極光平原":"Aurora Plain","冰晶洞":"Crystal Cave","冰雪城堡":"Ice Castle","溫泉鄉":"Hot Spring Town","黑石坡":"Black Rock Slope","熔岩河":"Lava River","火山口":"Crater","煙霧谷":"Smoky Valley","紅寶石礦坑":"Ruby Mine","龍之巢":"Dragon's Nest","烈焰王座":"Throne of Fire","蘑菇村":"Mushroom Village","螢火蟲林":"Firefly Woods","松鼠樹屋":"Squirrel Treehouse","迷霧沼澤":"Misty Swamp","千年神木":"Ancient Tree","蝴蝶谷":"Butterfly Valley","月光湖":"Moonlit Lake","精靈王庭":"Elf Court","雲朵碼頭":"Cloud Pier","風箏坡":"Kite Hill","熱氣球港":"Balloon Port","彩雲橋":"Rosy Cloud Bridge","候鳥島":"Migrant Bird Isle","雷雲塔":"Thunder Tower","浮空花園":"Floating Garden","雲頂宮殿":"Cloudtop Palace","月兔基地":"Moon Rabbit Base","流星原":"Meteor Field","土星環":"Rings of Saturn","銀河渡口":"Galaxy Ferry","星座圖書館":"Star Library","太空站":"Space Station","黑洞邊緣":"Black Hole Edge","宇宙盡頭":"End of the Universe","櫻花道":"Cherry Blossom Way","薰衣草田":"Lavender Field","向日葵坡":"Sunflower Hill","玫瑰迷宮":"Rose Maze","蓮花池":"Lotus Pond","楓葉山":"Maple Mountain","梅花亭":"Plum Pavilion","百花殿":"Hall of Flowers","石橋城門":"Stone Bridge Gate","市集大街":"Market Street","鐘樓廣場":"Bell Tower Square","藏寶庫":"Treasury","騎士訓練場":"Knights' Yard","魔法塔":"Magic Tower","王宮花園":"Royal Garden","珠珠王座":"Bead Throne","水手小芽":"Sailor Sprout","水手圓圓":"Sailor Roly","水手豆豆":"Sailor Bean","水手阿塔":"Sailor Tau","水手小虹":"Sailor Iris","水手花婆婆":"Sailor Granny Bloom","水手閃電":"Sailor Bolt","水手珠王":"Sailor Bead King","沙漠小芽":"Desert Sprout","沙漠圓圓":"Desert Roly","沙漠豆豆":"Desert Bean","沙漠阿塔":"Desert Tau","沙漠小虹":"Desert Iris","沙漠花婆婆":"Desert Granny Bloom","沙漠閃電":"Desert Bolt","沙漠珠王":"Desert Bead King","雪地小芽":"Snowy Sprout","雪地圓圓":"Snowy Roly","雪地豆豆":"Snowy Bean","雪地阿塔":"Snowy Tau","雪地小虹":"Snowy Iris","雪地花婆婆":"Snowy Granny Bloom","雪地閃電":"Snowy Bolt","雪地珠王":"Snowy Bead King","火焰小芽":"Fiery Sprout","火焰圓圓":"Fiery Roly","火焰豆豆":"Fiery Bean","火焰阿塔":"Fiery Tau","火焰小虹":"Fiery Iris","火焰花婆婆":"Fiery Granny Bloom","火焰閃電":"Fiery Bolt","火焰珠王":"Fiery Bead King","森林小芽":"Forest Sprout","森林圓圓":"Forest Roly","森林豆豆":"Forest Bean","森林阿塔":"Forest Tau","森林小虹":"Forest Iris","森林花婆婆":"Forest Granny Bloom","森林閃電":"Forest Bolt","森林珠王":"Forest Bead King","飛天小芽":"Flying Sprout","飛天圓圓":"Flying Roly","飛天豆豆":"Flying Bean","飛天阿塔":"Flying Tau","飛天小虹":"Flying Iris","飛天花婆婆":"Flying Granny Bloom","飛天閃電":"Flying Bolt","飛天珠王":"Flying Bead King","星星小芽":"Starry Sprout","星星圓圓":"Starry Roly","星星豆豆":"Starry Bean","星星阿塔":"Starry Tau","星星小虹":"Starry Iris","星星花婆婆":"Starry Granny Bloom","星星閃電":"Starry Bolt","星星珠王":"Starry Bead King","花仙小芽":"Blossom Sprout","花仙圓圓":"Blossom Roly","花仙豆豆":"Blossom Bean","花仙阿塔":"Blossom Tau","花仙小虹":"Blossom Iris","花仙花婆婆":"Blossom Granny Bloom","花仙閃電":"Blossom Bolt","花仙珠王":"Blossom Bead King","皇家小芽":"Royal Sprout","皇家圓圓":"Royal Roly","皇家豆豆":"Royal Bean","皇家阿塔":"Royal Tau","皇家小虹":"Royal Iris","皇家花婆婆":"Royal Granny Bloom","皇家閃電":"Royal Bolt","皇家珠王":"Royal Bead King","組數用完了":"Out of trios","闖關地圖":"Adventure map","挑戰 8 位對手":"Face 8 rivals","8 位對手":"8 rivals","開始":"Start","下一關":"Next level","看地圖":"Back to map","去闖關地圖":"Go to the map","過關！":"Level clear!","世界過關！":"World clear!","突襲來了":"Raid now!","對手有點累了，動作變慢":"Your rival is tired and slows down","先跟你玩玩看":"Just warming up","這次會認真一點":"More serious this time","使出全力了":"Full power","這關落下比較快":"Beads fall faster here","消除任何顏色的珠子":"Clear beads of any colour","消除指定的顏色":"Clear this colour","排出造型，哪一種都可以":"Build any special shape","排出花環":"Build a Wreath","排出疊塔":"Build a Tower","排出長虹":"Build a Rainbow","救出星星：把有星星的珠子消掉":"Free the stars: clear beads with a star","敲碎石頭：在石頭旁邊消除":"Break stones: clear beads next to them","融化冰塊：在冰塊旁邊消除":"Melt ice: clear beads next to it","新芽果園":"Sprout Orchard","先熱身，熟悉消除和造型":"Warm up with clears and shapes","圓圓池塘":"Round Pond","把困住的星星救出來":"Free the trapped stars","豆豆田":"Bean Field","田裡有石頭，在旁邊消除就會碎":"Clear next to stones to break them","疊塔山":"Tower Hill","阿塔的地盤，多練疊塔":"Time to practise Towers","彩虹谷":"Rainbow Valley","小心突襲，每隔幾組會掉下一排":"Watch out for raids every few trios","花環花園":"Wreath Garden","天冷結冰了，在旁邊消除就會融化":"Clear next to ice to melt it","閃電峽谷":"Lightning Canyon","落下越來越快":"Beads fall faster and faster","珠王城":"King's Castle","所有考驗一起來":"Everything at once","出發了":"On the road","闖過第 15 關":"Clear level 15","半山腰":"Halfway up","闖過第 60 關":"Clear level 60","走出果園":"Out of the Orchard","闖過第 120 關":"Clear level 120","摘星人":"Star catcher","闖關地圖拿 200 顆星":"Earn 200 stars on the map","珠珠六連":"Bead Six","提示":"Hint","重來":"Retry","離開":"Quit","下一個":"Next","分數":"Score","電腦":"CPU","三個一組的珠子往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的珠子會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of beads and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","三個一組的水果往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的水果會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of fruit and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","三個一組的花磚往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的花磚會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of tiles and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","三個一組的貓咪往下疊，同色連成六個就消除。排出花環、疊塔或長虹，同色的貓咪會全部清光，還會攻擊對手。疊過紅線就輸了！":"Stack trios of cats and link six of a colour to clear them. Build a Wreath, Tower or Rainbow to clear that whole colour and attack your rival. Cross the red line and you lose!","闖關（8 位對手）":"Challengers (8 rivals)","和朋友連線對戰":"Play a friend online","今日挑戰":"Daily run","解題 100 關":"100 puzzles","教學":"Learn","練習":"Solo","成就":"Awards","快速對戰（電腦）":"Quick match (CPU)","簡單":"Easy","普通":"Normal","困難":"Hard","遊戲設定與音樂":"Settings & music","珠子造型":"Bead style","導引":"Shape guide","不利設定":"Handicap","直式版面":"Portrait layout","操作方式":"Controls","配色":"Theme","背景音樂":"Music","音樂":"Track","試聽":"Play","停止":"Stop","目前：內建音樂":"Now: built-in music","換成我的音樂":"Use my music","用內建音樂":"Use built-in","詳細規則":"Full rules","闖關":"Challengers","返回":"Back","解題":"Puzzles","連線對戰":"Online match","兩支手機打開同一個頁面，輸入同一組房間碼就能對戰。":"Open the game on both phones and enter the same room code.","你的暱稱":"Your nickname","房間碼（4 碼英文或數字）":"Room code (4 letters or digits)","進入房間":"Enter room","產生新房間碼":"New room code","等待對手":"Waiting for rival","把這組房間碼告訴對方：":"Share this room code:","正在連線…":"Connecting…","傳邀請給對方":"Send invite","準備好了":"I'm ready","離開房間":"Leave room","你贏了！":"You win!","你輸了…":"You lose…","再來一局":"Play again","傳成績給朋友":"Share my score","看所有關卡":"All rivals","回到選單":"Main menu","暫停":"Paused","繼續":"Resume","結束這局":"End match","背景音樂開關":"Music on/off","音效開關":"Sound on/off","你的珠槽":"Your board","逆時針旋轉":"Rotate left","左移":"Move left","直接落下":"Drop","右移":"Move right","順時針旋轉":"Rotate right","花環":"Wreath","疊塔":"Tower","長虹":"Rainbow","小芽":"Sprout","剛學會玩，慢慢來":"Just learning, takes it slow","圓圓":"Roly","常常發呆，偶爾會消":"A daydreamer who sometimes clears","豆豆":"Bean","開始懂得排造型了":"Starting to build shapes","阿塔":"Tau","最愛疊塔":"Loves Towers","小虹":"Iris","專門排長虹":"Rainbow specialist","花婆婆":"Granny Bloom","花環高手，一出手就是 36 顆":"Wreath master: 36 beads a hit","閃電":"Bolt","手速飛快，不給你喘氣":"Lightning hands, no mercy","珠王":"Bead King","會多想一步，沒有弱點":"Thinks ahead. No weakness","遊戲結束":"Game over","全部過關！":"All cleared!","差一點，再挑戰一次！":"So close. Try again!","對手離線了，這局不算戰績。":"Your rival went offline. This match doesn't count.","夜灰":"Night","米白":"Cream","墨綠":"Forest","暖棕":"Cocoa","華麗":"Vivid","琉璃珠":"Glass","水果":"Fruit","花磚":"Tiles","貓咪":"Cats","左右並排":"Side by side","上下錯開":"Stacked","我大對手小":"Mine bigger","對手小視窗":"Mini rival","無":"Off","有":"On","我":"Me","對手":"Rival","按鈕":"Buttons","手指滑動":"Swipe","打贏上一關才會出現":"Beat the previous rival to unlock","？？？":"???","先練習移動":"First, move around","按 ‹ › 左右移動，按最旁邊的按鈕旋轉。好了就按中間紅色的「落下」。":"Use ‹ › to move and the outer buttons to rotate. Then press the red drop button.","左右滑動＝移動，點左右半邊＝旋轉，往下快滑＝落下。":"Swipe sideways to move, tap either half to rotate, flick down to drop.","六顆同色相連就消除":"Six linked beads clear","底下已經有 4 顆紅珠。把手上的 2 顆紅珠疊上去，湊滿 6 顆。":"There are 4 red beads below. Add your 2 reds to make 6.","排出造型，就能攻擊":"Build a shape to attack","看虛線圈：再補 2 顆紅珠，就能圍成一圈「花環」。場上的紅珠會全部消除，還會攻擊對手！":"See the dashed circles? Two more reds complete a Wreath. It clears every red bead and attacks your rival!","再試一次":"Try again","學會了！":"You've got it!","造型一共三種：花環、疊塔、長虹。去闖關試試看吧。":"There are three shapes: Wreath, Tower and Rainbow. Go try the challengers.","再練一次":"Practise again","最後一組":"Last trio","只有一組":"Just one trio","排成別的造型了":"That was a different shape","回到開頭，再試一次":"Back to the start. Try again.","疊過紅線了":"Over the line","解開了！":"Solved!","下一題":"Next puzzle","看所有題目":"All puzzles","差一點，再試一次":"So close. Try again","疊太高了，再試一次":"Too high. Try again","今日新紀錄！":"New best today!","時間到":"Time's up","已複製，貼到 LINE 就可以":"Copied. Paste it anywhere","這支手機無法分享":"Sharing isn't available here","初次花環":"First Wreath","花環達人":"Wreath expert","初次疊塔":"First Tower","疊塔達人":"Tower expert","初次長虹":"First Rainbow","長虹達人":"Rainbow expert","清潔隊":"Clean-up crew","一共消除 2000 顆珠子":"Clear 2000 beads in total","一箭雙鵰":"Two at once","同一次消除排出 2 個造型":"Make 2 shapes in one clear","踏出第一步":"First step","挑戰珠王":"King slayer","滿天星":"Starry sky","闖關拿滿 24 顆星":"Collect all 24 stars","動動腦":"Thinker","解題高手":"Puzzle pro","百題達成":"Centurion","天天報到":"Every day","連續挑戰 7 天":"Play 7 daily runs in a row","好對手":"Good rivals","和朋友連線打完 10 場":"Finish 10 online matches","完成":"Done","單人練習":"Solo","連線":"Online","左右滑動＝移動 · 點左/右半邊＝旋轉 · 往下快滑＝落下":"Swipe to move · tap a half to rotate · flick down to drop","開始！":"Go!","夜光":"Night glow","雨天":"Rainy day","木盒":"Music box","我的音樂":"My music","連線對戰不會暫停，對手還在繼續。":"Online matches don't pause. Your rival is still playing.","房間碼已經填好了，按「進入房間」就可以。":"The room code is filled in. Just tap Enter room.","房間碼至少 3 碼。":"The room code needs at least 3 characters.","連線中…":"Connecting…","這個畫面目前無法連線。請用網址打開遊戲（不要直接開檔案）。":"Online play isn't available here. Open the game from its web address.","等待對手準備…":"Waiting for rival…","對手離線":"Rival offline","已進入房間，等對方用同一組房間碼加入…":"You're in. Waiting for your rival to join…","對方準備好了，再來一局！":"Rival is ready. Play again!","這是你自己手機上的另一個頁面，請等對方加入。":"That's another page on your own phone. Waiting for your rival.","未知錯誤":"unknown error","連不上伺服器（網路可能擋住了）":"can't reach the server","語言":"Language","搬進度":"Move progress","複製":"Copy","貼上":"Paste","進度已複製，到新的地方按「貼上」":"Copied. Tap Paste in the new place.","請全選複製這串進度碼":"Select all and copy this code","把進度碼貼在這裡":"Paste your progress code here","這串不是進度碼，請重新複製一次":"That is not a progress code. Copy it again.","進度搬好了！":"Progress moved!","進度沒有搬成功，請再試一次":"Could not move progress. Try again.","玩家":"Player"};
+const ENR=[["^繼續第 (\\d+) 關 · (.+)$","Continue level $1 · $T2"],["^從第 1 關開始 · (.+)$","Start at level 1 · $T1"],["^(?:(\\S+) · )?第 (\\d+)～(\\d+) 關$","Levels $2-$3"],["^(.+) · 困難關$","$T1 · Hard"],["^闖到第 (\\d+) 關就會打開$","Opens at level $1"],["^第 (\\d+) 關$","Level $1"],["^突襲 (\\d+)$","Raid in $1"],["^送你多 (\\d+) 組$","$1 extra trios for you"],["^還剩 (\\d+) 組，剩越多星星越多。$","$1 trios left. More left, more stars."],["^(組數用完了|疊過紅線了)，還差這些：$","$T1. Still needed:"],["^打敗「(.+)」$","Beat $T1"],["^用時 (\\d+) 秒。2 分鐘內 3 顆星，3 分半內 2 顆星。$","$1 s. Under 2 min: 3 stars. Under 3.5 min: 2 stars."],["^一共 (\\d+) 組珠子可以用$","You have $1 trios"],["^突襲：每 (\\d+) 組會掉下一排珠子$","Raid: a row drops every $1 trios"],["^‹\\s+(.+?)\\s+›$","‹  $T1  ›"],["^(\\d+)\\. (.+)$","$1. $T2"],["^已拿到 (\\d+) / (\\d+) 顆星$","$1 / $2 stars"],["^電腦 · (.+)$","CPU · $T1"],["^闖關 (\\d+) · (.+)$","Rival $1 · $T2"],["^教學 (.+)$","Learn $1"],["^解題 (.+)$","Puzzle $1"],["^剩 (\\d+) 秒$","$1 s left"],["^排出「(.+)」$","Build a $T1"],["^放在白圈，(.+)$","Use the white rings. $T1"],["^剩 (\\d+) 組$","$1 trios left"],["^消掉了，但不是「(.+)」$","Cleared, but not a $T1"],["^還沒排出「(.+)」$","Not a $T1 yet"],["^第 (\\d+) 題完成，一共解開 (\\d+) / (\\d+) 題。$","Puzzle $1 done. Solved $2 / $3."],["^第 (\\d+) 題(，已完成)?$","Puzzle $1"],["^用指定的珠子排出造型。已解開 (\\d+) / (\\d+) 題。$","Build the shape with the beads you get. Solved $1 / $2."],["^分數 (\\d+)，今天最高 (\\d+)。排出造型 (\\d+) 次，連續挑戰 (\\d+) 天。$","Score $1, best today $2. Shapes: $3. Day streak: $4."],["^分數 (\\d+)\\s+最佳 (\\d+)$","Score $1 · Best $2"],["^你的分數 (\\d+)$","Your score $1"],["^打贏「(.+)」！$","You beat $T1!"],["^「(.+)」贏了$","$T1 wins"],["^用時 (?:(\\d+) 分 )?(\\d+) 秒。90 秒內 3 顆星，3 分鐘內 2 顆星。$","Time $M1$2 s. Under 90 s: 3 stars. Under 3 min: 2 stars."],["^下一關：(.+)$","Next: $T1"],["^排出 (\\d+) 次(.+)$","Build $1 × $T2"],["^打贏(.+)$","Beat $T1"],["^解開 (\\d+) 題$","Solve $1 puzzles"],["^達成成就：(.+)$","Award: $L1"],["^已達成 (\\d+) / (\\d+) 個$","$1 / $2 earned"],["^目前：(.+)$","Now: $T1"],["^進不了房間：(.+)。請稍後再試。$","Couldn't enter: $T1. Please try again."],["^你和「(.+)」：你 (\\d+) 勝，對方 (\\d+) 勝$","You vs $1: $2 – $3"],["^目前戰績：你 (\\d+) 勝，對方 (\\d+) 勝$","Record: you $1 – $2 rival"],["^「(.+)」已經準備好了！(按.+)?$","$1 is ready! Tap I'm ready to start."],["^「(.+)」還在看上一局的結果，等對方按「再來一局」。$","$1 is still on the results screen."],["^你準備好了，等「(.+)」也按下「準備好了」。$","You're ready. Waiting for $1."],["^「(.+)」已加入。.+$","$1 joined. Both tap I'm ready to start."],["^(花環|疊塔|長虹)(?:・(花環|疊塔|長虹))?！$","$T1!"],["^珠珠六連 (\\S+) 今日挑戰：(\\d+) 分！.+$","Bead Six daily run $1: $2 points! Everyone gets the same beads today. Your turn."],["^來玩珠珠六連！點開就能跟我對戰，房間碼 (.+)$","Play Bead Six with me! Tap to join, room code $1"],["^來玩珠珠六連！$","Come play Bead Six!"]].map(([a,b])=>[new RegExp(a),b]);
 function tr(s){
   if(LANG!=='en'||!/[\u4e00-\u9fff？]/.test(s))return s;const t=s.trim();if(EN[t])return s.replace(t,()=>EN[t]);
   for(const[r,o]of ENR){const m=t.match(r);if(m)return o.replace(/\$([TLM]?)(\d)/g,(_,k,i)=>{const v=m[i]||'';return k==='T'?tr(v):k==='L'?v.split('、').map(tr).join(', '):k==='M'?(v?v+' min ':''):v})}
@@ -432,6 +445,7 @@ function step(g){
     else{atk+=q.cells.length-4;q.cells.forEach(([r,X])=>kill.add(r*XW+X))}
   }
   if(cols.size)for(let r=0;r<RN;r++)for(let X=0;X<XW;X++){const b=g[r][X];if(b&&cols.has(b.c))kill.add(r*XW+X)}
+  for(const k of kill){const r=k/XW|0,X=k%XW,b=g[r][X];if(b&&b.bm)for(let a=-2;a<3;a++)for(let d=-4;d<5;d++)if(Math.abs(a)+Math.abs(d)<=4&&valid(r+a,X+d)){const o=g[r+a][X+d];if(o&&o.c>=0)kill.add((r+a)*XW+X+d)}}
   return{kill:[...kill].map(k=>[Math.floor(k/XW),k%XW]),atk,names,ncol,hl};
 }
 function topRow(g){for(let r=RN-1;r>=0;r--)for(let X=r&1;X<XW;X+=2)if(g[r][X])return r;return -1}
@@ -444,9 +458,9 @@ function sim(g,X,b,keep){
   const n=nest(g,X,b);if(!n)return -1e9;
   const h=clone(g);
   for(const[r,x,c]of cellsAt(n.r,n.X,b))h[r][x]={c};
-  settle(h);
+  settle(h);if(keep&&keep.n&&adv&&adv.L.d)keep.n.d+=sink(h);
   let atk=0,cl=0,ch=0,s;
-  while((s=step(h))){ch++;atk+=s.atk*(1+.5*(ch-1));cl+=s.kill.length;if(keep&&keep.n)advAdd(keep.n,h,s);for(const[r,x]of s.kill)h[r][x]=null;const k=crack(h,s.kill);cl+=k.length*4;if(keep&&keep.n)for(const q of k)keep.n[q[2]===-2?'t':'i']++;settle(h)}
+  while((s=step(h))){ch++;atk+=s.atk*(1+.5*(ch-1));cl+=s.kill.length;if(keep&&keep.n)advAdd(keep.n,h,s);for(const[r,x]of s.kill)h[r][x]=null;const k=crack(h,s.kill);cl+=k.length*4;if(keep&&keep.n)for(const q of k)if(q[2])keep.n[q[2]]++;settle(h);if(keep&&keep.n&&adv&&adv.L.d)keep.n.d+=sink(h)}
   let top=-1,adj=0;
   for(let r=0;r<RN;r++)for(let x=r&1;x<XW;x+=2){
     const b=h[r][x];if(!b)continue;top=Math.max(top,r);
@@ -702,6 +716,7 @@ function upd(p,dt){
     if(p.cpu)cpuAct(p,dt);
   }else if(p.st==='settle'){
     p.t-=dt;if(p.t>0||moving(p))return;
+    if(adv&&adv.L.d&&p===P[0]&&sink(p.g,X=>{adv.n.d++;for(let i=0;i<14;i++)part(p,X,0,-1,1);sfx('send')})){advTip();settle(p.g);p.t=.08;return}
     const s=step(p.g);
     if(s){
       p.ch++;const sh=s.names.length>0;
@@ -830,7 +845,7 @@ const hm=p=>lad>=0||adv?1:(opt.hand===1&&p===P[0])||(opt.hand===2&&p===P[1])?1.5
 
 /* ---------- 存檔 ---------- */
 const save={adv:[],af:null,lad:[],rec:{},tut:0,pz:[],day:{},ct:{ring:0,pyr:0,line:0,ball:0,dbl:0},bad:[]};
-try{const o=JSON.parse(localStorage.getItem('zz6save')||'{}');if(Array.isArray(o.adv))save.adv=o.adv.slice(0,120).map(v=>Math.max(0,Math.min(3,v|0)));if(Array.isArray(o.af))save.af=[o.af[0]|0,o.af[1]|0];if(Array.isArray(o.lad))save.lad=o.lad.slice(0,FOE.length).map(v=>Math.max(0,Math.min(3,v|0)));if(o.rec&&typeof o.rec==='object')save.rec=o.rec;save.tut=o.tut|0;if(Array.isArray(o.pz))save.pz=[...new Set(o.pz.filter(i=>i>=0&&i<100))];if(o.day&&typeof o.day==='object')save.day=o.day;if(o.ct)for(const k in save.ct)save.ct[k]=+o.ct[k]||0;if(Array.isArray(o.bad))save.bad=o.bad}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('zz6save')||'{}');if(Array.isArray(o.adv))save.adv=o.adv.slice(0,12000).map(v=>Math.max(0,Math.min(3,v|0)));if(Array.isArray(o.af))save.af=[o.af[0]|0,o.af[1]|0];if(Array.isArray(o.lad))save.lad=o.lad.slice(0,FOE.length).map(v=>Math.max(0,Math.min(3,v|0)));if(o.rec&&typeof o.rec==='object')save.rec=o.rec;save.tut=o.tut|0;if(Array.isArray(o.pz))save.pz=[...new Set(o.pz.filter(i=>i>=0&&i<100))];if(o.day&&typeof o.day==='object')save.day=o.day;if(o.ct)for(const k in save.ct)save.ct[k]=+o.ct[k]||0;if(Array.isArray(o.bad))save.bad=o.bad}catch(e){}
 function keepSave(){try{localStorage.setItem('zz6save',JSON.stringify(save))}catch(e){}}
 const starRow=n=>[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'">★</i>').join('');
 
@@ -852,6 +867,17 @@ function drawFace(cv,f,off){
   x.stroke();
   if(f.face===3){x.lineWidth=2.5;for(const d of[-1,1]){x.beginPath();x.arc(m+d*15,m-1,14,0,7);x.stroke()}}
   if(f.face===4){x.fillStyle='#ffd166';x.beginPath();x.moveTo(m-24,m-32);x.lineTo(m-27,m-54);x.lineTo(m-11,m-42);x.lineTo(m,m-56);x.lineTo(m+11,m-42);x.lineTo(m+27,m-54);x.lineTo(m+24,m-32);x.closePath();x.fill()}
+  const Hh=f.hat;x.save();x.translate(m,m-r*.78);x.lineJoin='round';
+  if(Hh===1){x.fillStyle='#fff';x.strokeStyle='#3c62a8';x.lineWidth=3;x.beginPath();x.roundRect(-26,-10,52,14,5);x.fill();x.stroke();x.beginPath();x.arc(0,-10,19,Math.PI,0);x.fill();x.stroke()}
+  if(Hh===2){x.fillStyle='#f2dcae';x.strokeStyle='#a8703a';x.lineWidth=3;x.beginPath();x.arc(0,0,27,Math.PI,0);x.fill();x.stroke();x.fillStyle='#c9614a';x.fillRect(-28,-6,56,8)}
+  if(Hh===3){x.fillStyle='#5d8fd0';x.beginPath();x.arc(0,0,27,Math.PI,0);x.fill();x.fillStyle='#fff';x.beginPath();x.roundRect(-30,-5,60,11,5);x.fill();x.beginPath();x.arc(0,-29,8,0,7);x.fill()}
+  if(Hh===4){x.fillStyle='#ff8a3d';x.beginPath();x.moveTo(-22,4);x.quadraticCurveTo(-26,-20,-10,-24);x.quadraticCurveTo(-8,-12,0,-34);x.quadraticCurveTo(8,-14,14,-24);x.quadraticCurveTo(28,-14,22,4);x.fill();x.fillStyle='#ffd77a';x.beginPath();x.moveTo(-10,3);x.quadraticCurveTo(-6,-12,1,-18);x.quadraticCurveTo(10,-10,10,3);x.fill()}
+  if(Hh===5){x.fillStyle='#d2555a';x.beginPath();x.moveTo(-32,2);x.bezierCurveTo(-28,-36,28,-36,32,2);x.closePath();x.fill();x.fillStyle='#fff';for(const[a,b,q]of[[-13,-9,5],[6,-16,6],[18,-5,4]]){x.beginPath();x.arc(a,b,q,0,7);x.fill()}}
+  if(Hh===6){x.fillStyle='#fff';for(const[a,b,q]of[[-18,-2,11],[0,-9,15],[18,-2,11]]){x.beginPath();x.arc(a,b,q,0,7);x.fill()}}
+  if(Hh===7){x.strokeStyle='#d9d2f2';x.lineWidth=3;for(const d of[-1,1]){x.beginPath();x.moveTo(d*8,2);x.lineTo(d*15,-19);x.stroke();star5(x,d*15,-22,7)}}
+  if(Hh===8){for(const[a,b,q]of[[-18,0,345],[0,-7,44],[18,0,285]]){x.fillStyle=HS(q,75,76);for(let i=0;i<5;i++){x.beginPath();x.arc(a+Math.cos(i*1.257)*7,b+Math.sin(i*1.257)*7,5.5,0,7);x.fill()}x.fillStyle='#fff3b8';x.beginPath();x.arc(a,b,4,0,7);x.fill()}}
+  if(Hh===9&&f.face!==4){x.fillStyle='#ffd166';x.beginPath();x.moveTo(-20,4);x.lineTo(-23,-16);x.lineTo(-10,-6);x.lineTo(0,-20);x.lineTo(10,-6);x.lineTo(23,-16);x.lineTo(20,4);x.closePath();x.fill();x.fillStyle='#e0525a';x.beginPath();x.arc(0,-3,4,0,7);x.fill()}
+  x.restore();
   if(f.n==='小芽'){x.fillStyle='#8be29b';for(const d of[-1,1]){x.beginPath();x.ellipse(m+d*9,m-49,10,5,d*-.5,0,7);x.fill()}}
 }
 function showLad(){
@@ -866,9 +892,85 @@ function showLad(){
   const n=L.querySelector('.now');if(n)n.scrollIntoView({block:'center'});
 }
 
-/* ---------- 闖關地圖：120 關，8 個世界，每 5 關對打一次 ---------- */
+/* ---------- 風景插畫：10 個大陸，每個大陸 8 個世界，全部用程式畫 ---------- */
+const REG=[
+ {n:'果園大陸',e:'Orchard',h:104,s:42,sky:['#a9d8e6','#e6f1cf'],d:['tree','apple','bush','flower'],sp:'leaf',p:''},
+ {n:'海洋大陸',e:'Ocean',h:186,s:44,sky:['#9ad4ec','#d9f2ec'],d:['palm','shell','coral','rock'],sp:'bubble',p:'水手',pe:'Sailor'},
+ {n:'沙漠大陸',e:'Desert',h:34,s:58,sky:['#f3cf9a','#fbeccb'],d:['cactus','rock','pyramid','palm'],sp:'dust',p:'沙漠',pe:'Desert'},
+ {n:'雪地大陸',e:'Snowland',h:204,s:38,sky:['#b5cdea','#eaf3fa'],d:['pine','snowman','crystal','pine'],sp:'snow',p:'雪地',pe:'Snowy'},
+ {n:'火山大陸',e:'Volcano',h:12,s:46,sky:['#5b3550','#e08a63'],d:['volcano','rock','flame','crystal'],sp:'ember',p:'火焰',pe:'Fiery'},
+ {n:'森林大陸',e:'Forest',h:150,s:34,sky:['#5d9a94','#cfe6bd'],d:['shroom','pine','bush','shroom'],sp:'fly',p:'森林',pe:'Forest'},
+ {n:'天空大陸',e:'Sky',h:212,s:50,sky:['#86b8ee','#fbe3e6'],d:['cloud','balloon','cloud','flower'],sp:'leaf',p:'飛天',pe:'Flying'},
+ {n:'星空大陸',e:'Space',h:256,s:36,sky:['#231f4d','#6b5297'],d:['planet','crystal','rock','planet'],sp:'star',p:'星星',pe:'Starry'},
+ {n:'花海大陸',e:'Flowerland',h:336,s:46,sky:['#f5c9dc','#fdf0e2'],d:['sakura','flower','bush','flower'],sp:'petal',p:'花仙',pe:'Blossom'},
+ {n:'珠珠王國',e:'Kingdom',h:44,s:46,sky:['#8fa3dc','#fbe2b4'],d:['castle','tree','lamp','bush'],sp:'star',p:'皇家',pe:'Royal'}];
+const HS=(h,s,l,a)=>`hsla(${((h%360)+360)%360},${s}%,${l}%,${a==null?1:a})`;
+const regOf=w=>REG[(w/8|0)%REG.length];
+// 每個世界在大陸的基本色上偏一點，才不會八個世界長一樣
+function pal(w){const g=regOf(w),k=w%8,h=g.h+[0,14,-12,22,-20,8,30,-6][k],dk=g===REG[7]||g===REG[4];return{g,h,s:g.s,dk,hill:i=>HS(h+i*5,g.s-(dk?6:0),(dk?26:60)-i*(dk?3.2:5.5)+(k%3)*2),line:HS(h,g.s,dk?52:34),ac:HS(h,g.s+12,dk?62:42)}}
+const DEC={
+ trunk(x,c){x.fillStyle=c||'#8a6242';x.beginPath();x.roundRect(-.09,-.45,.18,.47,.05);x.fill()},
+ blob(x,h,s,l,q){for(const[a,b,r]of q){x.fillStyle=HS(h,s,l);x.beginPath();x.arc(a,b,r,0,7);x.fill()}x.fillStyle=HS(h,s,l+10,.75);for(const[a,b,r]of q){x.beginPath();x.arc(a-r*.22,b-r*.26,r*.58,0,7);x.fill()}},
+ tree(x,P){DEC.trunk(x);DEC.blob(x,P.g===REG[9]?104:P.h+6,42,42,[[-.26,-.62,.27],[.26,-.62,.27],[0,-.88,.32],[0,-.6,.3]])},
+ apple(x,P){DEC.tree(x,P);for(const[a,b]of[[-.28,-.6],[.22,-.74],[-.02,-.98],[.3,-.5],[-.04,-.62]]){x.fillStyle='#e0525a';x.beginPath();x.arc(a,b,.07,0,7);x.fill()}},
+ sakura(x,P){DEC.trunk(x,'#7d5a55');DEC.blob(x,340,58,80,[[-.3,-.62,.27],[.3,-.62,.27],[0,-.9,.33],[0,-.6,.3]])},
+ bush(x,P){DEC.blob(x,P.g===REG[9]?112:P.h+4,40,46,[[-.24,-.16,.2],[.24,-.16,.2],[0,-.26,.26]]);x.fillStyle='#fff';for(const[a,b]of[[-.2,-.22],[.1,-.34],[.26,-.14]]){x.beginPath();x.arc(a,b,.035,0,7);x.fill()}},
+ flower(x,P){[[-.24,-.34,350],[.02,-.52,44],[.26,-.3,280]].forEach(([a,b,h])=>{x.strokeStyle=HS(120,32,40);x.lineWidth=.045;x.beginPath();x.moveTo(a*.7,0);x.quadraticCurveTo(a*.7,b*.5,a,b);x.stroke();x.fillStyle=HS(h,72,74);for(let i=0;i<5;i++){const t=i*1.257;x.beginPath();x.arc(a+Math.cos(t)*.085,b+Math.sin(t)*.085,.068,0,7);x.fill()}x.fillStyle='#ffe9a0';x.beginPath();x.arc(a,b,.05,0,7);x.fill()})},
+ pine(x,P){DEC.trunk(x);const sn=P.g===REG[3];[[0,.44],[-.28,.37],[-.54,.29]].forEach(([y,r],i)=>{x.fillStyle=HS(sn?170:P.h,30,36+i*5);x.beginPath();x.moveTo(-r,-.3+y);x.quadraticCurveTo(0,-.2+y,r,-.3+y);x.lineTo(0,-.78+y);x.closePath();x.fill();if(sn){x.fillStyle='#f7fbff';x.beginPath();x.moveTo(-r*.42,-.57+y);x.quadraticCurveTo(-r*.1,-.5+y,0,-.56+y);x.quadraticCurveTo(r*.2,-.49+y,r*.42,-.57+y);x.lineTo(0,-.8+y);x.closePath();x.fill()}})},
+ palm(x,P){x.strokeStyle='#a87b4f';x.lineWidth=.11;x.lineCap='round';x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(.02,-.45,.14,-.82);x.stroke();x.fillStyle=HS(140,40,42);for(const t of[-2.9,-2.3,-1.6,-.8,-.15,.35]){x.save();x.translate(.14,-.84);x.rotate(t);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(.25,-.16,.5,.06);x.quadraticCurveTo(.24,.03,0,0);x.fill();x.restore()}x.fillStyle='#8a5a35';x.beginPath();x.arc(.1,-.78,.06,0,7);x.arc(.2,-.76,.06,0,7);x.fill()},
+ shell(x,P){x.fillStyle='#ffd3c2';x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(-.44,-.18,-.3,-.42);x.quadraticCurveTo(0,-.62,.3,-.42);x.quadraticCurveTo(.44,-.18,0,0);x.fill();x.strokeStyle='#e79a86';x.lineWidth=.03;for(const a of[-.22,-.08,.08,.22]){x.beginPath();x.moveTo(0,-.02);x.lineTo(a,-.47);x.stroke()}},
+ coral(x,P){x.strokeStyle='#f0857d';x.lineWidth=.1;x.lineCap='round';for(const[a,b,c,d]of[[0,0,0,-.62],[0,-.25,-.26,-.5],[0,-.32,.25,-.6],[-.15,-.38,-.14,-.6],[.16,-.48,.12,-.7]]){x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()}},
+ rock(x,P){const l=P.dk?38:66;x.fillStyle=HS(P.h,14,l);x.beginPath();x.moveTo(-.4,0);x.lineTo(-.3,-.3);x.lineTo(-.04,-.44);x.lineTo(.27,-.32);x.lineTo(.42,0);x.closePath();x.fill();x.fillStyle=HS(P.h,14,l+12);x.beginPath();x.moveTo(-.3,-.3);x.lineTo(-.04,-.44);x.lineTo(.06,-.22);x.lineTo(-.2,-.1);x.closePath();x.fill()},
+ cactus(x,P){x.strokeStyle=HS(128,34,46);x.lineCap='round';x.lineWidth=.22;x.beginPath();x.moveTo(0,-.05);x.lineTo(0,-.72);x.stroke();x.lineWidth=.13;x.beginPath();x.moveTo(-.02,-.28);x.lineTo(-.27,-.28);x.lineTo(-.27,-.5);x.moveTo(.02,-.4);x.lineTo(.27,-.4);x.lineTo(.27,-.62);x.stroke();x.fillStyle='#ff9db0';x.beginPath();x.arc(0,-.86,.08,0,7);x.fill()},
+ pyramid(x,P){x.fillStyle='#e7bd72';x.beginPath();x.moveTo(-.62,0);x.lineTo(0,-.8);x.lineTo(.62,0);x.fill();x.fillStyle='#cf9f55';x.beginPath();x.moveTo(.12,0);x.lineTo(0,-.8);x.lineTo(.62,0);x.fill()},
+ snowman(x,P){x.fillStyle='#fdfeff';x.strokeStyle='#b9cfe4';x.lineWidth=.025;for(const[y,r]of[[-.2,.24],[-.55,.17]]){x.beginPath();x.arc(0,y,r,0,7);x.fill();x.stroke()}x.fillStyle='#d8615f';x.fillRect(-.17,-.43,.34,.07);x.fillStyle='#3b3f55';for(const a of[-.06,.06]){x.beginPath();x.arc(a,-.6,.022,0,7);x.fill()}x.fillStyle='#f29a4a';x.beginPath();x.moveTo(0,-.57);x.lineTo(.14,-.54);x.lineTo(0,-.52);x.fill()},
+ crystal(x,P){for(const[a,w,h,l]of[[-.2,.11,.4,68],[.2,.12,.48,62],[0,.15,.74,76]]){x.fillStyle=HS(P.h+(P.dk?30:0),58,l);x.beginPath();x.moveTo(a-w,0);x.lineTo(a-w,-h+w);x.lineTo(a,-h);x.lineTo(a+w,-h+w);x.lineTo(a+w,0);x.fill();x.fillStyle='rgba(255,255,255,.4)';x.beginPath();x.moveTo(a-w*.6,0);x.lineTo(a-w*.6,-h+w);x.lineTo(a-w*.1,-h+w*.6);x.lineTo(a-w*.1,0);x.fill()}},
+ volcano(x,P){x.fillStyle='#6b4350';x.beginPath();x.moveTo(-.68,0);x.quadraticCurveTo(-.26,-.3,-.18,-.72);x.lineTo(.18,-.72);x.quadraticCurveTo(.26,-.3,.68,0);x.fill();x.fillStyle='#ff9a4d';x.beginPath();x.moveTo(-.18,-.72);x.lineTo(.18,-.72);x.quadraticCurveTo(.14,-.5,.08,-.52);x.quadraticCurveTo(.04,-.3,0,-.5);x.quadraticCurveTo(-.08,-.42,-.11,-.56);x.fill();x.fillStyle='rgba(255,235,220,.35)';for(const[a,b,r]of[[0,-.86,.1],[.12,-1,.13],[-.04,-1.12,.1]]){x.beginPath();x.arc(a,b,r,0,7);x.fill()}},
+ flame(x,P){x.fillStyle='#ff8a4a';x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-.36,-.06,-.24,-.4,-.06,-.62);x.bezierCurveTo(0,-.42,.3,-.36,.2,-.1);x.quadraticCurveTo(.12,0,0,0);x.fill();x.fillStyle='#ffd77a';x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-.17,-.05,-.1,-.22,0,-.34);x.bezierCurveTo(.03,-.22,.15,-.16,.1,-.05);x.closePath();x.fill()},
+ shroom(x,P){x.fillStyle='#fff3e0';x.beginPath();x.roundRect(-.1,-.4,.2,.42,.08);x.fill();x.fillStyle=HS([358,268,28][(P.k||0)%3],52,58);x.beginPath();x.moveTo(-.38,-.34);x.bezierCurveTo(-.36,-.86,.36,-.86,.38,-.34);x.quadraticCurveTo(0,-.24,-.38,-.34);x.fill();x.fillStyle='#fff';for(const[a,b,r]of[[-.16,-.5,.06],[.1,-.6,.07],[.22,-.42,.045]]){x.beginPath();x.arc(a,b,r,0,7);x.fill()}},
+ cloud(x,P){x.fillStyle='rgba(255,255,255,.92)';x.beginPath();for(const[a,b,r]of[[-.32,-.18,.18],[0,-.28,.26],[.32,-.18,.19],[0,-.12,.2]]){x.moveTo(a+r,b);x.arc(a,b,r,0,7)}x.fill()},
+ balloon(x,P){const h=[8,44,268][(P.k||0)%3];x.fillStyle=HS(h,68,66);x.beginPath();x.arc(0,-.74,.3,0,7);x.fill();x.beginPath();x.moveTo(-.27,-.62);x.lineTo(-.08,-.32);x.lineTo(.08,-.32);x.lineTo(.27,-.62);x.fill();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.ellipse(0,-.74,.1,.3,0,0,7);x.fill();x.fillStyle='#a87b4f';x.beginPath();x.roundRect(-.09,-.22,.18,.14,.03);x.fill();x.strokeStyle='#8a6242';x.lineWidth=.02;x.beginPath();x.moveTo(-.07,-.32);x.lineTo(-.07,-.2);x.moveTo(.07,-.32);x.lineTo(.07,-.2);x.stroke()},
+ planet(x,P){const h=[24,190,300][(P.k||0)%3];x.fillStyle=HS(h,54,66);x.beginPath();x.arc(0,-.42,.28,0,7);x.fill();x.fillStyle=HS(h,54,78,.7);x.beginPath();x.arc(-.08,-.5,.14,0,7);x.fill();x.strokeStyle=HS(h+40,60,82);x.lineWidth=.05;x.beginPath();x.ellipse(0,-.42,.46,.11,-.3,.25,Math.PI-.15);x.stroke()},
+ lamp(x,P){x.strokeStyle='#5a5470';x.lineWidth=.06;x.beginPath();x.moveTo(0,0);x.lineTo(0,-.6);x.stroke();x.fillStyle='rgba(255,226,140,.35)';x.beginPath();x.arc(0,-.7,.24,0,7);x.fill();x.fillStyle='#ffe59a';x.beginPath();x.arc(0,-.7,.11,0,7);x.fill()},
+ castle(x,P){const T=(a,w,h)=>{x.fillStyle='#efe3cf';x.fillRect(a-w,-h,w*2,h);x.fillStyle='#d9c7ab';x.fillRect(a+w*.35,-h,w*.65,h);x.fillStyle='#d2706a';x.beginPath();x.moveTo(a-w*1.35,-h);x.lineTo(a,-h-w*2.5);x.lineTo(a+w*1.35,-h);x.fill()};T(-.38,.11,.56);T(.38,.11,.56);x.fillStyle='#f6ecda';x.fillRect(-.36,-.42,.72,.42);T(0,.16,.76);x.fillStyle='#8a6242';x.beginPath();x.moveTo(-.09,0);x.lineTo(-.09,-.14);x.arc(0,-.14,.09,Math.PI,0);x.lineTo(.09,0);x.fill()}
+};
+function deco(x,k,cx,cy,s,P,n){x.save();x.translate(cx,cy);x.fillStyle='rgba(20,20,45,.13)';if(k!=='cloud'&&k!=='balloon'&&k!=='planet'){x.beginPath();x.ellipse(0,s*.02,s*.42,s*.09,0,0,7);x.fill()}x.scale(s,s);DEC[k](x,{...P,k:n});x.restore()}
+function sparkle(x,k,W,H,R,n){for(let i=0;i<n;i++){const a=R()*W,b=R()*H,r=1+R()*2.4;x.save();x.translate(a,b);x.globalAlpha=.35+R()*.4;x.rotate(R()*6);
+  if(k==='leaf'||k==='petal'){x.fillStyle=k==='leaf'?'#f6ffd9':'#ffb9d0';x.beginPath();x.ellipse(0,0,r*2,r,0,0,7);x.fill()}
+  else if(k==='bubble'){x.strokeStyle='#fff';x.lineWidth=1.2;x.beginPath();x.arc(0,0,r*2.2,0,7);x.stroke()}
+  else if(k==='star'){x.fillStyle='#fff6cf';x.beginPath();for(let q=0;q<8;q++){const v=q%2?r*.5:r*2;x.lineTo(Math.cos(q*.785)*v,Math.sin(q*.785)*v)}x.fill()}
+  else{x.fillStyle={snow:'#fff',dust:'#fff2d0',ember:'#ffc27a',fly:'#f7ffa8'}[k];x.beginPath();x.arc(0,0,k==='fly'?r*1.3:r,0,7);x.fill()}x.restore()}}
+const ridge=(R,W,amp)=>{const a=R()*6,b=R()*6;return X=>Math.sin(X/W*5+a)*amp+Math.sin(X/W*11+b)*amp*.35};
+// 地圖：一段一段往上爬的山坡
+function* mapArt(c,w,W,H,z,ax){
+  c.width=W*z;c.height=H*z;const x=c.getContext('2d'),P=pal(w),R=rng('zz6art'+w);x.scale(z,z);
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,HS(P.h,P.s,P.dk?30:70));g.addColorStop(1,HS(P.h+18,P.s,P.dk?22:60));x.fillStyle=g;x.fillRect(0,0,W,H);
+  const N=9,st=(H-40)/N;
+  for(let i=0;i<N;i++){const y=30+i*st,f=ridge(R,W,18),l=(P.dk?[31,26]:[73,65])[i%2]+(i%3)*1.5;
+    const Y=X=>y+f(X);x.beginPath();x.moveTo(0,H);x.lineTo(0,Y(0));for(let X=0;X<=W+8;X+=8)x.lineTo(X,Y(X));x.lineTo(W+8,H);x.closePath();
+    g=x.createLinearGradient(0,y-20,0,y+st*1.4);g.addColorStop(0,HS(P.h+(i%4)*6,P.s,l+6));g.addColorStop(1,HS(P.h+(i%4)*6+8,P.s,l-6));x.fillStyle=g;x.fill();
+    x.strokeStyle=`rgba(255,255,255,${P.dk?.14:.4})`;x.lineWidth=3;x.beginPath();for(let X=0;X<=W+8;X+=8)x[X?'lineTo':'moveTo'](X,Y(X)+1);x.stroke();
+    const D=[];for(let k=0;k<5;k++)D.push([R()*W,y+14+R()*st*.82,R()]);D.sort((a,b)=>a[1]-b[1]);
+    for(const[X,yy,q]of D){const px=ax(yy);if(px!=null&&Math.abs(X-px)<62)continue;deco(x,P.g.d[q*P.g.d.length|0],X,yy,34+q*30+(q<.3?16:0),P,q*30|0)}yield
+  }
+  sparkle(x,P.g.sp,W,H,R,46);
+}
+// 關卡背景、卡片橫幅：遠山與天空
+function sceneArt(c,w,W,H,z,soft){
+  c.width=W*z;c.height=H*z;const x=c.getContext('2d'),P=pal(w),R=rng('zz6scn'+w),U=Math.min(W,H*1.2);x.scale(z,z);
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,P.g.sky[0]);g.addColorStop(.75,P.g.sky[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+  const mx=W*(.18+.64*R()),my=H*.17;g=x.createRadialGradient(mx,my,0,mx,my,U*.4);g.addColorStop(0,'rgba(255,250,220,.85)');g.addColorStop(.22,'rgba(255,250,220,.35)');g.addColorStop(1,'rgba(255,250,220,0)');x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle='rgba(255,252,232,.95)';x.beginPath();x.arc(mx,my,U*.065,0,7);x.fill();
+  if(!P.dk||P.g===REG[4])for(let i=0;i<4;i++){x.globalAlpha=P.dk?.18:.75;deco(x,'cloud',R()*W,H*(.1+R()*.34),U*(.14+R()*.14),P,0)}x.globalAlpha=1;
+  for(let i=0;i<4;i++){const y=H*(.5+i*.13),f=ridge(R,W,H*.035);x.beginPath();x.moveTo(0,H);for(let X=0;X<=W+8;X+=8)x.lineTo(X,y+f(X));x.lineTo(W,H);x.closePath();const l=P.dk?46-i*7:80-i*8;g=x.createLinearGradient(0,y,0,y+H*.2);g.addColorStop(0,HS(P.h+i*5,P.s-8+i*2,l));g.addColorStop(1,HS(P.h+i*5,P.s-8+i*2,l-8));x.fillStyle=g;x.fill();
+    for(let k=0;k<3+(W/H*2|0);k++){const X=(k+R())*W/(3+(W/H*2|0)),q=R();deco(x,P.g.d[q*P.g.d.length|0],X,y+f(X)+H*.02,U*(.07+i*.035)*(.8+q*.5),P,q*30|0)}}
+  sparkle(x,P.g.sp,W,H,R,30);
+  if(soft){x.fillStyle=soft;x.fillRect(0,0,W,H)}
+}
+/* ---------- 闖關地圖：每 15 關一個世界、8 個世界一個大陸，每 5 關對打一次 ---------- */
 // 目標 b顆數 c指定顏色 x任一造型 r花環 p疊塔 l長虹 s星星 t石頭 i冰塊；條件 h開場高度 n顏色數 k幾組突襲一次 f落下加快；V對打
-const WORLD=[['新芽果園','先熱身，熟悉消除和造型'],['圓圓池塘','把困住的星星救出來'],['豆豆田','田裡有石頭，在旁邊消除就會碎'],['疊塔山','阿塔的地盤，多練疊塔'],['彩虹谷','小心突襲，每隔幾組會掉下一排'],['花環花園','天冷結冰了，在旁邊消除就會融化'],['閃電峽谷','落下越來越快'],['珠王城','所有考驗一起來']];
+const WORLD=[['新芽果園','先熱身，熟悉消除和造型'],['圓圓池塘','把困住的星星救出來'],['豆豆田','田裡有石頭，在旁邊消除就會碎'],['疊塔山','阿塔的地盤，多練疊塔'],['彩虹谷','小心突襲，每隔幾組會掉下一排'],['花環花園','天冷結冰了，在旁邊消除就會融化'],['閃電峽谷','落下越來越快'],['珠王城','所有考驗一起來'],
+["貝殼沙灘"],["椰子小島"],["珊瑚灣"],["海星礁岩"],["鯨魚海峽"],["燈塔岬"],["珍珠海溝"],["海神宮殿"],["仙人掌小徑"],["駱駝驛站"],["小綠洲"],["風沙谷"],["紅石峽"],["海市蜃樓"],["沙漏神殿"],["金字塔頂"],["初雪村"],["冰湖"],["雪松林"],["雪人廣場"],["暖爐小屋"],["極光平原"],["冰晶洞"],["冰雪城堡"],["溫泉鄉"],["黑石坡"],["熔岩河"],["火山口"],["煙霧谷"],["紅寶石礦坑"],["龍之巢"],["烈焰王座"],["蘑菇村"],["螢火蟲林"],["松鼠樹屋"],["迷霧沼澤"],["千年神木"],["蝴蝶谷"],["月光湖"],["精靈王庭"],["雲朵碼頭"],["風箏坡"],["熱氣球港"],["彩雲橋"],["候鳥島"],["雷雲塔"],["浮空花園"],["雲頂宮殿"],["月兔基地"],["流星原"],["土星環"],["銀河渡口"],["星座圖書館"],["太空站"],["黑洞邊緣"],["宇宙盡頭"],["櫻花道"],["薰衣草田"],["向日葵坡"],["玫瑰迷宮"],["蓮花池"],["楓葉山"],["梅花亭"],["百花殿"],["石橋城門"],["市集大街"],["鐘樓廣場"],["藏寶庫"],["騎士訓練場"],["魔法塔"],["王宮花園"],["珠珠王座"]];
+const RSUB=['','把寶箱送到最底下','鐵石要在旁邊消除兩次才會碎','厚冰要消兩次才會融化','炸彈消掉時會炸開附近的珠子','藤蔓會長大，快把它弄斷','花樣混搭，隨機應變','星空下的長途旅行','花海裡藏著各種考驗','最後的王國，集大成'];
 const ASPEC=('b12 n4|c12 h1 n4|x1 h2 n4|b36 h2 n4|V|c14 c14 h2 n4|p1 h2 n4|b60 h3 n4|l1 h2 n4|V|c15 c15 c15 h3 n4|x2 h3 n4|r1 h3 n4|b80 h3 n4|V|'
 +'s3 h2 n4|s5 h2 n4|s4 c15 h2 n4|x2 s3 h3 n4|V|s6 h3 n4|c20 c20 h3 n4|s6 x1 h3|b60 h3|V|s7 h4|c15 c15 s4 h3|p1 s5 h3|s9 h4|V|'
 +'t3 h2 n4|t5 h2 n4|t5 c15 h3 n4|t6 s3 h3 n4|V|t6 h3|b70 h3|t5 x2 h3|t8 h4|V|t6 s5 h4|c18 c18 t4 h3|l1 t6 h4|t10 h4|V|'
@@ -878,41 +980,72 @@ const ASPEC=('b12 n4|c12 h1 n4|x1 h2 n4|b36 h2 n4|V|c14 c14 h2 n4|p1 h2 n4|b60 h
 +'b60 h3 f1|s7 h4 f1.2|i8 h4 f1.2|x2 t5 h3 f1.4|V|c20 c20 h3 f1.5|p1 l1 h4 f1.4|t10 h3 k6 f1.5|i6 s6 h4 f1.6|V|x3 h4 k6 f1.7|r1 t6 h4 f1.7|l1 i8 h4 f1.8|c16 c16 c16 h4 f2|V|'
 +'t6 i6 h4|s6 h4 k5|r1 p1 h3|c20 c20 i6 h4 k6|V|x3 t8 h5|s10 h5 f1.3|t8 i8 h5 k7|r2 t5 h4|V|p2 s4 h4|i10 s5 h5 k6|x3 s3 h4 k5|r1 p1 t6 h4 f1.3|V').split('|');
 const AMV=[12,28,17,16,0,30,22,20,29,0,32,26,36,25,0,21,26,30,22,0,24,37,44,21,0,31,47,36,25,0,12,12,27,23,0,18,25,27,19,0,42,41,48,21,0,20,44,24,40,0,30,27,31,28,0,35,38,37,38,0,18,44,44,18,0,43,34,37,41,0,48,25,48,26,0,16,14,28,29,0,17,41,16,44,0,23,33,30,32,0,22,38,23,20,0,34,48,22,35,0,37,27,46,32,0,23,33,40,29,0,29,23,22,39,0,32,32,37,23,0];
-const AN=ASPEC.length,GSH={r:'ring',p:'pyr',l:'line'};
+const ABASE=ASPEC.length,AN=1200,NW=AN/15;
+// 第 121 關以後：每一關由固定的規則產生，步數是電腦反覆試玩定出來的
+const AFO=[0,'d','m','j','o','v'];
+const AVAR={120:1,125:2,132:4,133:1,137:5,140:2,142:2,143:1,150:1,152:5,153:2,155:5,158:1,161:1,162:2,163:1,167:4,173:1,177:1,178:3,182:2,187:1,188:3,191:1,192:3,195:1,197:3,200:3,203:3,205:1,206:1,207:1,212:1,221:2,222:3,223:1,225:1,227:1,230:5,236:3,238:5,247:1,251:2,257:1,258:1,262:3,267:2,277:2,282:2,283:1,290:3,292:2,293:2,295:1,296:2,298:1,302:1,305:1,307:5,311:2,317:2,323:1,327:1,333:1,338:1,342:2,356:2,362:4,367:2,377:3,386:1,387:1,388:1,392:1,397:2,398:1,402:2,405:1,407:1,417:2,418:2,427:1,432:1,433:1,438:3,440:1,445:1,452:3,457:3,463:3,465:1,491:1,498:1,508:1,522:1,535:1,543:3,548:1,566:1,567:3,572:1,573:1,581:1,588:1,595:2,597:1,600:1,602:1,607:1,617:1,618:1,620:1,622:1,623:1,627:2,632:5,642:5,648:1,653:1,656:1,658:1,662:1,665:3,668:1,672:1,677:1,680:2,688:1,691:1,692:5,698:2,702:1,712:5,722:4,723:1,727:1,730:1,731:1,733:2,736:2,737:2,738:1,740:2,747:2,755:1,758:1,762:1,772:1,775:1,778:1,782:1,790:1,802:2,817:2,820:1,827:2,832:1,837:1,845:2,862:1,872:2,873:3,877:5,881:1,887:1,888:2,902:1,903:1,907:1,908:2,912:1,920:1,923:2,927:1,938:2,942:1,948:1,956:1,962:1,963:2,965:1,972:1,987:2,992:1,1003:1,1010:1,1012:1,1013:1,1015:1,1017:1,1018:1,1023:2,1032:1,1038:1,1042:3,1051:1,1052:1,1058:1,1062:2,1067:2,1070:1,1076:1,1077:2,1078:2,1083:2,1102:1,1106:2,1117:1,1118:3,1123:2,1130:5,1132:2,1133:1,1137:2,1143:3,1147:1,1152:1,1157:4,1158:1,1168:1,1172:1,1185:1,1192:3,1193:1,1195:1};
+const AMX='shzxoxdlpofszyoviznozhqvontztojhzkozeszoozzpoupwrorgsvopozvocctpozckwotdztob9umovfytoqewmogoyrozhtvotzxuozgmnoxgqwosjzroyrpdosbztoqimpocdyloyktvorxmnolzwkovfskoktrtonuxzowiuuoqctpoysukoseplosyrgonrtootdwjojuyso5hysornxeojyrlodtykonftlopllsokqzlouhyposqymoehuroyixoowlqnoibytoudwposwxdoutzkopipgopfxzowruioofyfowvyroeouioxjwjopmmmodstrorjsyotfwroz9lrosmxmopuzsoupujojbkpovmrqoqjproubpmordaboesnooxemtorgupofflfopescomsfkoncoookeuloknjooqbssovbmdojzwbodamlom8fcomdqoomrmmolcnjosowmobmmlotckuojuupogqupowfssoushlolqziojgxaoiulno3ouoorfvtortumoijsoouiqnoojphogqhporekeomvsjoamziorctbokowjorhtmotezdovviholgxhoubpbotftoopnznopfxkorshpodfumoxdooojdxsoenhkouewfotpqooecpnopbrcopw9sonzsjorcjhorihjoqjruomarkoshtnobhthon9ypoksuqo7bquoqfsdooctlofeqkordnsosqrqo4mugorgzjoonxfodhsuokitjonfdiobsjkopdtsoohtnofwdhowervoqcmlokbreokeuioqxplohvkfoihggoiktsohhrfoxahkoosuoodbtkoxdoiopostokgkpogiupoqvqmo7pmfovdktoocqsoklshoogmooqkluobpmhozkunonesoo8ixjovinbomwomodpxgovcxpokjumo9nksoqaicotiglohcvgoqjocokwooovpzgouaurorjujogpohoxipmooorioqgnkopbmioftmmobkrkomhndosgmno4lpvoemhbotjthobmlnovjmoosurgo';
+function advGen(i,vr){
+  if(i%5===4)return'V';
+  const w=i/15|0,j=i%15,rg=w/8|0,a=j-(j>9?2:j>4?1:0),R=rng('zz6gen'+i+'_'+(vr==null?AVAR[i]||0:vr)),I=(x,y)=>x+(R()*(y-x+1)|0),up=(i-120)/1080;
+  const pool=['s','t','i'];for(let q=1;q<=Math.min(5,rg);q++)if(q!==4)pool.push(AFO[q]);
+  const boom=rg>=4,F=rg<6?AFO[rg]:[...pool,'o'][(w*5+rg)%(pool.length+1)],fo=F==='o'?'s':F;
+  const amt={s:[4,8],t:[5,9],i:[5,9],d:[2,3],m:[3,6],j:[3,6],v:[3,4]},E=(k,big)=>k+Math.min(amt[k][1]+(big?1:0),I(amt[k][0],amt[k][1])+(big?1:0));
+  const oth=x=>{let q;do q=pool[R()*pool.length|0];while(q===x);return q},C=(n,lo,hi)=>Array.from({length:n},()=>'c'+I(lo,hi)),shp=n=>R()<.45?['x'+n]:n>2?['x3']:n===2?[['p2','r1 p1','r1 l1','p1 l1','x2'][R()*5|0]]:[['p1','r1','l1'][R()*3|0]];
+  const u=oth(fo),T=[
+    ()=>[E(fo)],()=>C(I(1,2),14,18),()=>[E(fo),E(u)],()=>shp(2),()=>[E(fo),...C(1,14,18)],()=>['b'+I(10,16)*5],
+    ()=>[E(u),E(oth(u))],()=>[E(fo,1),...shp(1)],()=>C(3,13,17),()=>[...shp(1),E(u)],()=>[E(fo),E(u)],()=>[E(fo),E(u),R()<.5?'x1':C(1,12,15)[0]]][a];
+  let g=[...new Set(T())].join(' '),h=I(3,j>7?5:4),n=5,k=0,f=0,o=0;
+  if(a<2&&R()<.5)n=4;if(/x3|p2|r1 /.test(g))h=Math.min(h,4);
+  if(a===10||R()<.16)k=I(5,8);if(R()<.18)f=1+.1*I(0,8);if(boom&&(F==='o'||R()<.3))o=I(2,F==='o'?5:3);
+  return g+' h'+h+(n<5?' n'+n:'')+(k?' k'+k:'')+(f?' f'+f.toFixed(1):'')+(o?' o'+o:'');
+}
+const aspec=i=>i<ABASE?ASPEC[i]:advGen(i),isV=i=>i%5===4;
+const GSH={r:'ring',p:'pyr',l:'line'};
+const foeName=w=>(REG[(w/8|0)%REG.length].p||'')+FOE[w%8].n;
 let adv=null,advGo=null;
 const nc=()=>adv&&adv.L.n||NCOL;
-function advLv(i){
-  const q=ASPEC[i],w=i/15|0,j=i%15,L={i,w,j,g:[],h:0,n:NCOL,k:0,f:0,mv:AMV[i]||30};
+function advLv(i,vr){
+  const q=i<ABASE?ASPEC[i]:advGen(i,vr),w=i/15|0,j=i%15,L={i,w,j,g:[],h:0,n:NCOL,k:0,f:0,o:0,d:0,v:0,hard:j===8||j===13,mv:i<ABASE?AMV[i]||30:parseInt(AMX[i-ABASE]||'u',36)+6};
   if(q==='V'){ // 同一位對手一個世界遇到三次，一次比一次認真
-    const s=(j-4)/5,F=FOE[w],k=Math.min(1,(w*3+s*1.6)/24.2),m=(a,b)=>a+(b-a)*k;
-    L.vs={n:F.n,c:F.c,face:F.face,s,d:F.d,noise:15+100*(1-k)**1.5,delay:m(.6,.2),pot:m(0,.6),fav:F.fav};return L}
+    const s=(j-4)/5,rg=w/8|0,F=FOE[w%8],k=rg?Math.min(1.06,.55+rg*.022+(w%8)*.035+s*.07):Math.min(1,(w*3+s*1.6)/24.2),m=(a,b)=>a+(b-a)*k;
+    L.vs={n:foeName(w),c:F.c,face:F.face,hat:rg,s,d:F.d,noise:15+100*Math.max(0,1-k)**1.5-(k>1?100*(k-1):0),delay:m(.6,.2),pot:m(0,.6),fav:F.fav};return L}
   const R=rng('zz6adv'+i),cs=[0,1,2,3,4];let ci=0;
-  for(const t of q.split(' ')){const v=+t.slice(1);if(/[hnkf]/.test(t[0]))L[t[0]]=v;else L.g.push({k:t[0],n:v})}
+  for(const t of q.split(' ')){const v=+t.slice(1);if(/[hnkfo]/.test(t[0]))L[t[0]]=v;else{L.g.push({k:t[0],n:v});if(t[0]==='d'||t[0]==='v')L[t[0]]=1}}
   cs.length=L.n;for(let a=cs.length-1;a>0;a--){const b=R()*(a+1)|0;[cs[a],cs[b]]=[cs[b],cs[a]]}
   for(const g of L.g)if(g.k==='c')g.c=cs[ci++];
   return L;
 }
 function advBoard(L){ // 每一關開場的樣子固定，重玩也一樣
-  const g=newGrid(),R=rng('zz6brd'+L.i),kind=R()*5|0,cell=[];if(!L.h)return g;
-  const top=X=>{const m=Math.abs(X-9)/9;return L.h-1+[0,m*2.6-1.3,1.3-m*2.6,(X>9?1:-1)*(m*1.4),Math.sin(X*.7)*1.3][kind]};
+  const g=newGrid(),R=rng('zz6brd'+L.i),kind=R()*(L.i<120?5:9)|0,cell=[];if(!L.h)return g;
+  const top=X=>{const m=Math.abs(X-9)/9;return L.h-1+[0,m*2.6-1.3,1.3-m*2.6,(X>9?1:-1)*(m*1.4),Math.sin(X*.7)*1.3,Math.cos(X*1.05)*1.5,X>5&&X<13?1.4:-1.1,X<5||X>13?1.5:-.9,(X%7<3?1.3:-1)][kind]};
   for(let r=0;r<LIM-4;r++)for(let X=r&1;X<XW;X+=2)if(r<=top(X)+.01)g[r][X]=mk(0);
   settle(g);
   for(let r=0;r<RN;r++)for(let X=r&1;X<XW;X+=2)if(g[r][X])cell.push([r,X]);
   for(const[r,X]of cell)g[r][X].c=-9;
   for(const[r,X]of cell){const o=g[r][X];for(let t=0;t<12;t++){o.c=R()*L.n|0;const seen=new Set([r*XW+X]),st=[[r,X]];while(st.length){const[a,b]=st.pop();for(const[dr,dx]of NB){const y=a+dr,x=b+dx,k=y*XW+x;if(valid(y,x)&&!seen.has(k)&&g[y][x]&&g[y][x].c===o.c){seen.add(k);st.push([y,x])}}}if(seen.size<4)break}}
   const pick=(f)=>{for(let t=0;t<400;t++){const q=cell[R()*cell.length|0],o=g[q[0]][q[1]];if(o.c>=0&&!o.star&&f(q))return o}return null};
-  for(const q of L.g)if('sti'.includes(q.k)){let n=0;for(let a=0;a<q.n;a++){const o=pick(([r])=>q.k!=='s'||r<L.h-1||a%3===2);if(!o)break;n++;if(q.k==='s')o.star=1;else if(q.k==='t')o.c=-2;else{o.ic=o.c;o.c=-3}}q.n=n}
+  const put={t:o=>{o.c=-2},i:o=>{o.ic=o.c;o.c=-3},m:o=>{o.c=-2;o.hp=2},j:o=>{o.ic=o.c;o.c=-3;o.hp=2},v:o=>{o.c=-5},d:o=>{o.c=-4}};
+  for(const q of L.g)if('dmjv'.includes(q.k)){let n=0;for(let a=0;a<q.n;a++){const o=pick(([r])=>q.k==='d'?r>=Math.min(2,L.h-1)&&r>0:true);if(!o)break;n++;o.k=q.k;put[q.k](o)}q.n=n}
+  for(let a=0;a<L.o;a++){const o=pick(([r])=>r<L.h);if(o)o.bm=1}
+  for(const q of L.g)if('sti'.includes(q.k)){let n=0;for(let a=0;a<q.n;a++){const o=pick(([r])=>q.k!=='s'||r<L.h-1||a%3===2);if(!o)break;n++;if(q.k==='s')o.star=1;else{o.k=q.k;put[q.k](o)}}q.n=n}
   for(const[r,X]of cell){const o=g[r][X];o.px=X;o.py=r}
   return g;
 }
-// 石頭跟冰塊：旁邊有珠子消除，石頭就碎掉，冰塊就融化變回珠子
+// 旁邊有珠子消除：石頭碎、冰塊融化、藤蔓斷；鐵石和厚冰要兩次。回傳 [列,行,目標代號或空]
 function crack(g,kill){
   const hit=new Set,out=[];
-  for(const[r,x]of kill)for(const[a,b]of NB){const o=valid(r+a,x+b)&&g[r+a][x+b];if(o&&o.c<-1)hit.add((r+a)*XW+x+b)}
-  for(const k of hit){const r=k/XW|0,x=k%XW,o=g[r][x];out.push([r,x,o.c]);if(o.c===-2)g[r][x]=null;else{const n={...o,c:o.ic};delete n.ic;g[r][x]=n}}
+  for(const[r,x]of kill)for(const[a,b]of NB){const o=valid(r+a,x+b)&&g[r+a][x+b];if(o&&o.c<-1&&o.c!==-4)hit.add((r+a)*XW+x+b)}
+  for(const k of hit){const r=k/XW|0,x=k%XW,o=g[r][x];
+    if(o.hp>1){g[r][x]={...o,hp:o.hp-1};out.push([r,x,'']);continue}
+    out.push([r,x,o.k]);if(o.c===-3){const n={...o,c:o.ic};delete n.ic;delete n.k;g[r][x]=n}else g[r][x]=null}
   return out;
 }
-const advNew=()=>({b:0,c:[0,0,0,0,0],x:0,r:0,p:0,l:0,s:0,t:0,i:0});
+// 寶箱掉到最底下就算拿到
+function sink(g,cb){let n=0;for(let t=0;t<20;t++){let k=0;for(let X=0;X<XW;X+=2){const o=g[0][X];if(o&&o.c===-4){g[0][X]=null;k++;if(cb)cb(X)}}if(!k)break;n+=k;if(cb)break;settle(g)}return n}
+// 藤蔓：這一組沒有弄斷任何藤蔓，就會多纏住一顆
+function vineGrow(g,rn){const c=[];for(let r=0;r<RN;r++)for(let X=r&1;X<XW;X+=2)if(g[r][X]&&g[r][X].c===-5)for(const[a,b]of NB){const o=valid(r+a,X+b)&&g[r+a][X+b];if(o&&o.c>=0&&!o.star&&!o.bm)c.push([r+a,X+b])}if(!c.length)return null;const q=c[(rn||Math.random)()*c.length|0],o=g[q[0]][q[1]];g[q[0]][q[1]]={...o,c:-5,k:'v'};return q}
+const advNew=()=>({b:0,c:[0,0,0,0,0],x:0,r:0,p:0,l:0,s:0,t:0,i:0,d:0,m:0,j:0,v:0});
 function advAdd(n,g,s){for(const[r,x]of s.kill){const o=g[r][x];if(!o)continue;n.b++;if(o.c>=0)n.c[o.c]++;if(o.star)n.s++}for(const t of s.names){n.x++;n[{ring:'r',pyr:'p',line:'l'}[t]]++}}
 const advLeft=(q,n)=>Math.max(0,q.n-(q.k==='c'?n.c[q.c]:n[q.k]));
 const advDone=()=>!!adv&&adv.L.g.length>0&&adv.L.g.every(q=>!advLeft(q,adv.n));
@@ -921,7 +1054,7 @@ function advIcon(cv,q,s){
   const k=2,x=(cv.width=cv.height=s*k,cv.getContext('2d')),S=s*k;cv.style.width=cv.style.height=s+'px';
   if(q.k==='c')x.drawImage(spr(q.c,S),0,0);
   else if(q.k==='b'){const z=S*.56;x.drawImage(spr(3,z),S*.22,0);x.drawImage(spr(0,z),0,S*.42);x.drawImage(spr(2,z),S*.44,S*.42)}
-  else if(q.k==='t')x.drawImage(stoneSpr(S),0,0);
+  else if(q.k==='t')x.drawImage(stoneSpr(S),0,0);else if('mjvd'.includes(q.k))x.drawImage(ballSpr({m:{c:-2,k:'m',hp:2},j:{c:-3,ic:1,k:'j',hp:2},v:{c:-5},d:{c:-4}}[q.k],S),0,0);
   else if(q.k==='i')x.drawImage(iceSpr(1,S),0,0);
   else if(q.k==='s')star5(x,S/2,S/2,S*.46);
   else{x.fillStyle=getComputedStyle(document.body).getPropertyValue('--gold')||'#e2c486';const D=(a,b,r)=>{x.beginPath();x.arc(S*a,S*b,S*r,0,7);x.fill()};
@@ -946,7 +1079,14 @@ function iceSpr(c,s){
   return cache[k]=cv;
 }
 function starSpr(c,s){s=Math.max(4,Math.round(s));const k='star'+c+'_'+s;if(cache[k])return cache[k];const cv=document.createElement('canvas');cv.width=cv.height=s;const x=cv.getContext('2d');x.drawImage(spr(c,s),0,0);star5(x,s*.5,s*.52,s*.31);return cache[k]=cv}
-const ballSpr=(b,S)=>b.c===-2?stoneSpr(S):b.c===-3?iceSpr(b.ic,S):b.star?starSpr(b.c,S):spr(b.c,S);
+function mkSpr(k,s,fn){s=Math.max(4,Math.round(s));k+='_'+s;if(cache[k])return cache[k];const cv=document.createElement('canvas');cv.width=cv.height=s;const x=cv.getContext('2d');fn(x,s);return cache[k]=cv}
+const unit=(x,s)=>{x.scale(s/2,s/2);x.translate(1,1);x.lineJoin=x.lineCap='round'};
+const ironSpr=(hp,s)=>mkSpr('iron'+hp,s,(x,s)=>{unit(x,s);x.beginPath();for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;x.lineTo(Math.cos(a)*.98,Math.sin(a)*.93)}x.closePath();const g=x.createLinearGradient(-.6,-.9,.6,.9);g.addColorStop(0,'#c9d4e4');g.addColorStop(.5,'#7f8ea6');g.addColorStop(1,'#4b576d');x.fillStyle=g;x.fill();x.strokeStyle='#2f394b';x.lineWidth=.1;x.stroke();x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=.07;x.beginPath();x.arc(0,0,.52,0,7);x.stroke();x.fillStyle='#e9eff8';for(let i=0;i<6;i++){const a=i*Math.PI/3;x.beginPath();x.arc(Math.cos(a)*.72,Math.sin(a)*.72,.075,0,7);x.fill()}if(hp<2){x.strokeStyle='#1f2836';x.lineWidth=.11;x.beginPath();x.moveTo(-.1,-.85);x.lineTo(.12,-.35);x.lineTo(-.22,.02);x.lineTo(.12,.4);x.lineTo(-.05,.82);x.moveTo(-.22,.02);x.lineTo(-.66,-.08);x.moveTo(.12,.4);x.lineTo(.6,.35);x.stroke()}});
+const thickSpr=(c,s)=>mkSpr('thick'+c,s,(x,s)=>{x.drawImage(iceSpr(c,s),0,0);unit(x,s);x.fillStyle='rgba(120,185,235,.5)';x.beginPath();for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;x.lineTo(Math.cos(a)*.98,Math.sin(a)*.9)}x.closePath();x.fill();x.strokeStyle='#fff';x.lineWidth=.1;for(let i=0;i<3;i++){const a=i*Math.PI/3+Math.PI/6;x.beginPath();x.moveTo(-Math.cos(a)*.56,-Math.sin(a)*.56);x.lineTo(Math.cos(a)*.56,Math.sin(a)*.56);x.stroke()}});
+const vineSpr=s=>mkSpr('vine',s,(x,s)=>{unit(x,s);x.fillStyle='#2f5a34';x.beginPath();x.arc(0,0,.86,0,7);x.fill();x.strokeStyle='#5f9c4b';x.lineWidth=.2;for(const[a,b,r]of[[-.2,.1,.5],[.25,-.12,.48],[0,.3,.42]]){x.beginPath();x.arc(a,b,r,.4,5);x.stroke()}x.fillStyle='#8fd06a';for(const[a,b,t]of[[-.6,-.35,-.6],[.55,-.55,.5],[.62,.42,2],[-.42,.62,-2.2],[.02,-.05,.2]]){x.save();x.translate(a,b);x.rotate(t);x.beginPath();x.ellipse(0,0,.26,.14,0,0,7);x.fill();x.restore()}x.fillStyle='#e87fa0';x.beginPath();x.arc(.12,.02,.13,0,7);x.fill()});
+const chestSpr=s=>mkSpr('chest',s,(x,s)=>{unit(x,s);x.fillStyle='#8a5428';x.strokeStyle='#4f2c12';x.lineWidth=.09;x.beginPath();x.roundRect(-.86,-.1,1.72,.86,.12);x.fill();x.stroke();x.fillStyle='#a86a34';x.beginPath();x.moveTo(-.86,-.08);x.lineTo(-.86,-.3);x.quadraticCurveTo(-.82,-.8,-.4,-.8);x.lineTo(.4,-.8);x.quadraticCurveTo(.82,-.8,.86,-.3);x.lineTo(.86,-.08);x.closePath();x.fill();x.stroke();x.fillStyle='#ffd45e';for(const a of[-.6,.42]){x.fillRect(a,-.78,.18,1.5)}x.fillRect(-.86,-.14,1.72,.14);x.beginPath();x.roundRect(-.2,-.24,.4,.44,.08);x.fill();x.strokeStyle='#9a6a10';x.lineWidth=.05;x.stroke();x.fillStyle='#6b3d12';x.beginPath();x.arc(0,-.06,.08,0,7);x.fill()});
+const bombSpr=(c,s)=>mkSpr('bomb'+c,s,(x,s)=>{x.drawImage(spr(c,s),0,0);unit(x,s);x.fillStyle='#2b2a38';x.strokeStyle='#fff';x.lineWidth=.08;x.beginPath();x.arc(0,.12,.44,0,7);x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.arc(-.15,-.03,.1,0,7);x.fill();x.strokeStyle='#e8d3a0';x.lineWidth=.1;x.beginPath();x.moveTo(.16,-.3);x.quadraticCurveTo(.2,-.56,.42,-.54);x.stroke();x.fillStyle='#ff9a3d';x.beginPath();x.arc(.46,-.56,.17,0,7);x.fill();x.fillStyle='#ffe27a';x.beginPath();x.arc(.46,-.56,.09,0,7);x.fill()});
+const ballSpr=(b,S)=>b.c===-2?b.k==='m'?ironSpr(b.hp||1,S):stoneSpr(S):b.c===-3?b.hp>1?thickSpr(b.ic,S):iceSpr(b.ic,S):b.c===-4?chestSpr(S):b.c===-5?vineSpr(S):b.star?starSpr(b.c,S):b.bm?bombSpr(b.c,S):spr(b.c,S);
 
 function advChips(box,L,n,s){
   box.innerHTML='';for(const q of L.g){const e=document.createElement('i'),c=document.createElement('canvas'),b=document.createElement('u'),v=n?advLeft(q,n):q.n;advIcon(c,q,s||26);e.className='chip'+(v?'':' ok');b.textContent=v?v:'✓';e.append(c,b);box.appendChild(e)}
@@ -967,6 +1107,7 @@ function advTurn(p){ // 放完一組、全部停下來之後；回傳 true 表�
   adv.used++;advTip();
   if(advDone()){advWin(p);return true}
   if(adv.used>=adv.mv){adv.why='組數用完了';p.st='idle';endGame(false);return true}
+  if(adv.L.v){if(adv.vb)adv.vq=0;else if((adv.vq=(adv.vq||0)+1)>=3){adv.vq=0;const q=vineGrow(p.g);if(q){adv.L.g.find(z=>z.k==='v').n++;for(let i=0;i<6;i++)part(p,q[1],q[0],2,.6);advTip()}}adv.vb=0}
   if(adv.L.k&&adv.used%adv.L.k===adv.L.k-1){addPend(p,'line',10,Math.random()*nc()|0);p.pq[p.pq.length-1].b-=5000}
   return false;
 }
@@ -978,50 +1119,73 @@ function advParty(p){ // 過關慶祝：剩下的珠子一排一排收走
 }
 function advCrack(p,kill){
   const h=crack(p.g,kill);if(!h.length)return;
-  for(const[r,x,c]of h){adv.n[c===-2?'t':'i']++;for(let i=0;i<9;i++)part(p,x,r,-3,.8)}
+  for(const[r,x,c]of h){if(c)adv.n[c]++;if(c==='v')adv.vb=1;for(let i=0;i<9;i++)part(p,x,r,-3,.8)}
   sfx('slam');
 }
 function advRes(win,A,tm){
   const i=A.L.i,V=A.L.vs,st=!win?0:V?(tm<=120?3:tm<=210?2:1):advStar(A.L,A.used,A.mv),first=win&&!save.adv[i];
   if(win){save.adv[i]=Math.max(save.adv[i]||0,st);if(save.af&&save.af[0]===i)save.af=null}else save.af=[i,save.af&&save.af[0]===i?save.af[1]+1:1];
-  keepSave();closeTip();A.win=win;$('resStar').innerHTML=win?starRow(st):'';$('bResShare').hidden=true;
+  keepSave();closeTip();A.win=win;$('resStar').innerHTML=win?starRow(st):'';$('resStar').classList.toggle('pop',win);banner($('resC'),A.L.w);if(win)confetti();$('bResShare').hidden=true;
   $('resT').textContent=win?(i===AN-1?'全部過關！':i%15===14&&first?'世界過關！':V?'打贏「'+V.n+'」！':'過關！'):'再試一次';
   $('resP').textContent=win?(V?'用時 '+Math.round(tm)+' 秒。2 分鐘內 3 顆星，3 分半內 2 顆星。':'還剩 '+(A.mv-A.used)+' 組，剩越多星星越多。'):V?'「'+V.n+'」贏了':(A.why||'疊過紅線了')+'，還差這些：';
   if(!win&&!V){const b=document.createElement('div');b.className='chips';advChips(b,{g:A.L.g.filter(q=>advLeft(q,A.n))},A.n,34);$('resP').appendChild(b)}
   sfx(win?'win':'lose');$('bAgain').textContent=win?(i<AN-1?'下一關':'看地圖'):'再試一次';$('bLad').textContent='看地圖';$('bLad').hidden=win&&i===AN-1;$('result').hidden=false;badge();
 }
-const GTXT={b:'消除任何顏色的珠子',c:'消除指定的顏色',x:'排出造型，哪一種都可以',r:'排出花環',p:'排出疊塔',l:'排出長虹',s:'救出星星：把有星星的珠子消掉',t:'敲碎石頭：在石頭旁邊消除',i:'融化冰塊：在冰塊旁邊消除'};
+const GTXT={b:'消除任何顏色的珠子',c:'消除指定的顏色',x:'排出造型，哪一種都可以',r:'排出花環',p:'排出疊塔',l:'排出長虹',s:'救出星星：把有星星的珠子消掉',t:'敲碎石頭：在石頭旁邊消除',i:'融化冰塊：在冰塊旁邊消除',d:'送寶箱到最底下：清掉下面的珠子',m:'敲碎鐵石：旁邊消除兩次',j:'融化厚冰：旁邊消除兩次',v:'清光藤蔓：沒弄斷就會長大'};
+function banner(c,w){sceneArt(c,w,430,130,2);c.hidden=false}
+function confetti(){const B=$('result');for(let i=0;i<46;i++){const e=document.createElement('i');e.className='cf';e.style.cssText='left:'+Math.random()*100+'%;background:'+COL[i%5][1]+';animation-delay:'+(Math.random()*.7).toFixed(2)+'s;animation-duration:'+(1.9+Math.random()*1.4).toFixed(2)+'s;transform:rotate('+(Math.random()*360|0)+'deg)';B.appendChild(e);setTimeout(()=>e.remove(),4200)}}
 function advCard(i){
   ['menu','result','ladder'].forEach(k=>$(k).hidden=true);const L=advLv(i),V=L.vs,B=$('advG');if(!V)advBoard(L);
-  $('advT').textContent='第 '+(i+1)+' 關';$('advS').innerHTML=starRow(save.adv[i]||0);B.innerHTML='';
+  $('advT').textContent='第 '+(i+1)+' 關';$('advW').textContent=WORLD[L.w][0]+(L.hard?' · 困難關':'');$('advOv').classList.toggle('hd',L.hard);banner($('advC'),L.w);$('advS').innerHTML=starRow(save.adv[i]||0);B.innerHTML='';
   const row=(c,t,n)=>{const e=document.createElement('div');e.className='gl';const s=document.createElement('span');s.textContent=t;e.append(c,s);if(n!=null){const b=document.createElement('b');b.textContent=n;e.appendChild(b)}B.appendChild(e)};
   if(V){const c=document.createElement('canvas');drawFace(c,V);c.style.width=c.style.height='64px';row(c,'打敗「'+V.n+'」');$('advM').textContent=['先跟你玩玩看','這次會認真一點','使出全力了'][V.s]}
   else{for(const q of L.g){const c=document.createElement('canvas');advIcon(c,q,40);row(c,GTXT[q.k],q.n)}$('advM').textContent='一共 '+L.mv+' 組珠子可以用'}
-  $('advX').textContent=L.k?'突襲：每 '+L.k+' 組會掉下一排珠子':L.f?'這關落下比較快':'';
+  $('advX').textContent=L.k?'突襲：每 '+L.k+' 組會掉下一排珠子':L.o?'有炸彈：消掉它會炸開附近的珠子':L.f?'這關落下比較快':'';
   $('advOv').hidden=false;$('bAdvGo').onclick=()=>{$('mapOv').hidden=true;advStart(i)};
 }
+function menuAdv(){const i=advCur(),w=i/15|0;sceneArt($('ladC'),w,400,104,2);$('ladN').textContent=(save.adv.length?'繼續第 '+(i+1)+' 關':'從第 1 關開始')+' · '+WORLD[w][0];menuW=w}
+let menuW=0;
 function advCur(){let i=0;while(i<AN-1&&save.adv[i])i++;return i}
-const AXY=j=>.5+.3*Math.sin(j*.9),AST=88,AHD=112;
-function showMap(at){
-  ['menu','result','ladder','advOv','pauseOv'].forEach(k=>$(k).hidden=true);$('mapOv').hidden=false;
-  const S=$('mapS'),W=Math.min(S.clientWidth||innerWidth,520),cur=advCur();S.innerHTML='';let now=null;
-  $('mapT').textContent=save.adv.reduce((a,b)=>a+(b||0),0)+' / '+AN*3;
-  for(let w=WORLD.length-1;w>=0;w--){ // 最下面是第 1 關，越往上越難
-    const H=15*AST+AHD,D=document.createElement('section');D.className='wd';D.style.cssText='height:'+H+'px;width:'+W+'px;--wc:'+COL[FOE[w].c][1];const Y=j=>H-AHD-14-j*AST-AST/2+20;
-    let d='';for(let j=0;j<=15;j+=.1)d+=(d?'L':'M')+(AXY(w*15+j)*W).toFixed(1)+' '+Y(j).toFixed(1);
-    D.innerHTML='<svg width="'+W+'" height="'+H+'" aria-hidden="true"><path d="'+d+'"/></svg>';
-    for(let a=0;a<7;a++){const j=1+a*2,x=AXY(w*15+j)>.5?.13:.87,c=document.createElement('canvas');c.className='dc';c.width=c.height=96;c.getContext('2d').drawImage(spr((w+a)%5,96),0,0);c.style.cssText='left:'+(x*W+(a%3-1)*12)+'px;top:'+Y(j)+'px';D.appendChild(c)}
-    const hd=document.createElement('div');hd.className='wh';hd.innerHTML='<b></b><small></small>';hd.firstChild.textContent=WORLD[w][0];hd.lastChild.textContent=WORLD[w][1];D.appendChild(hd);
-    for(let j=0;j<15;j++){const i=w*15+j,V=ASPEC[i]==='V',got=save.adv[i]||0,open=i<=cur,b=document.createElement('button');
-      b.className='nd'+(got?' ok':'')+(i===cur&&!got?' now':'')+(V?' vs':'')+(j===14?' bs':'');b.disabled=!open;b.dataset.lv=i;b.style.left=AXY(i)*W+'px';b.style.top=Y(j)+'px';b.setAttribute('aria-label','第 '+(i+1)+' 關');
-      if(V){const c=document.createElement('canvas');drawFace(c,{...FOE[w]});if(!open)c.style.filter='grayscale(1) brightness(.6)';b.appendChild(c)}
-      const n=document.createElement('em');n.textContent=i+1;b.appendChild(n);if(got){const s=document.createElement('span');s.className='st';s.innerHTML=starRow(got);b.appendChild(s)}
-      b.onclick=()=>advCard(i);D.appendChild(b);if(i===(at!=null?at:cur))now=b}
-    S.appendChild(D);
-  }
-  if(now)S.scrollTop=now.parentNode.offsetTop+now.offsetTop-S.clientHeight*.55;
+const AXY=j=>.5+.29*Math.sin(j*.9)+.05*Math.sin(j*.37),AST=94,AHD=104,WH=15*AST+AHD,secY=j=>WH-AHD-20-j*AST-AST/2+18;
+let mapCur=0,mapWd=0,mapTm=0;
+// 只畫看得到的那幾段，捲到哪畫到哪
+function mapSec(D,w,now){
+  const W=mapWd,H=WH,z=Math.min(1.5,dpr),P=pal(w),xAt=y=>{const j=(H-AHD-20-AST/2+18-y)/AST;return j<-1?null:AXY(w*15+j)*W};D.innerHTML='';
+  const c=document.createElement('canvas');c.className='art';
+  const road=(wd,col,ds)=>{const x=c.getContext('2d');x.beginPath();for(let j=-1;j<=15.4;j+=.08){const X=AXY(w*15+j)*W,Y=secY(j);j===-1?x.moveTo(X,Y):x.lineTo(X,Y)}x.lineWidth=wd;x.strokeStyle=col;x.lineCap=x.lineJoin='round';x.setLineDash(ds||[]);x.stroke();x.setLineDash([])};
+  D.gen=(function*(){yield*mapArt(c,w,W,H,z,xAt);const x=c.getContext('2d');x.save();x.translate(0,4);road(30,'rgba(25,20,45,.22)');x.restore();road(28,P.dk?HS(P.h,24,48):'#f4e4c4');road(20,P.dk?HS(P.h,26,58):'#fff6e2');road(4,P.dk?'rgba(255,255,255,.5)':HS(P.h,36,62),[1,13])})();
+  if(now){while(!D.gen.next().done);D.gen=null}else mapPump();
+  D.appendChild(c);
+  const hd=document.createElement('div');hd.className='wh';hd.style.setProperty('--wc',P.ac);hd.innerHTML='<small></small><b></b><span></span>';hd.children[0].textContent=(w%8===0?P.g.n+' · ':'')+'第 '+(w*15+1)+'～'+(w*15+15)+' 關';hd.children[1].textContent=WORLD[w][0];hd.children[2].textContent=WORLD[w][1]||RSUB[w/8|0];D.appendChild(hd);
+  for(let j=0;j<15;j++){const i=w*15+j,V=isV(i),got=save.adv[i]||0,open=i<=mapCur,hard=j===8||j===13,b=document.createElement('button');
+    b.className='nd'+(got?' ok':'')+(open?'':' lk')+(i===mapCur&&!got?' now':'')+(V?' vs':'')+(j===14?' bs':'')+(hard?' hd':'');b.disabled=!open;b.dataset.lv=i;b.style.cssText='left:'+AXY(i)*W+'px;top:'+secY(j)+'px;--nc:'+P.ac;b.setAttribute('aria-label','第 '+(i+1)+' 關');
+    if(V){const c=document.createElement('canvas');drawFace(c,{...FOE[w%8],hat:w/8|0});b.appendChild(c)}
+    const n=document.createElement('em');n.textContent=i+1;b.appendChild(n);
+    if(got){const q=document.createElement('span');q.className='st';q.innerHTML=starRow(got);b.appendChild(q)}
+    if(i===mapCur&&!got){const m=document.createElement('canvas');m.className='pin';m.width=m.height=88;const y=m.getContext('2d');y.drawImage(spr(0,76),6,6);b.appendChild(m)}
+    b.onclick=()=>advCard(i);D.appendChild(b)}
 }
-$('bMapX').onclick=()=>{$('mapOv').hidden=true;$('menu').hidden=false};
+let mapPT=0;
+function mapPump(){if(!mapPT)mapPT=requestAnimationFrame(()=>{mapPT=0;const S=$('mapS'),m=S.scrollTop+S.clientHeight/2,Q=[...S.children].filter(D=>D.gen).sort((a,b)=>Math.abs(a.offsetTop+WH/2-m)-Math.abs(b.offsetTop+WH/2-m));if($('mapOv').hidden||!Q.length)return;const t=performance.now();do{if(Q[0].gen.next().done){Q[0].gen=null;Q.shift()}}while(Q.length&&performance.now()-t<5);if(Q.length)mapPump()})}
+function mapView(first){
+  const S=$('mapS'),t=S.scrollTop,h=S.clientHeight;for(const D of S.children){const y=D.offsetTop,see=y<t+h&&y+WH>t,vis=y<t+h+1300&&y+WH>t-1300;if(vis&&!D.on){D.on=1;mapSec(D,+D.dataset.w,see&&first)}else if(!vis&&D.on){D.on=0;D.gen=null;const c=D.querySelector('.art');if(c)c.width=c.height=0;D.innerHTML=''}}
+  const w=Math.max(0,Math.min(NW-1,NW-1-((t+h/2)/WH|0)));$('bMapR').textContent=REG[w/8|0].n;
+}
+function mapTo(i){const S=$('mapS'),w=i/15|0;S.scrollTop=(NW-1-w)*WH+secY(i%15)-S.clientHeight*.55;mapView(true)}
+function showMap(at){
+  ['menu','result','ladder','advOv','pauseOv','regOv'].forEach(k=>$(k).hidden=true);$('mapOv').hidden=false;
+  const S=$('mapS');mapWd=Math.min(S.clientWidth||innerWidth,900);mapCur=advCur();$('mapT').textContent=save.adv.reduce((a,b)=>a+(b||0),0);
+  for(const D of S.children){const c=D.querySelector('.art');if(c)c.width=c.height=0}S.innerHTML='';
+  for(let w=NW-1;w>=0;w--){const D=document.createElement('section');D.className='wd';D.dataset.w=w;D.style.cssText='height:'+WH+'px;width:'+mapWd+'px;background:'+HS(pal(w).h,pal(w).s,pal(w).dk?26:66);S.appendChild(D)}
+  mapTo(at!=null?at:mapCur);
+}
+$('mapS').addEventListener('scroll',()=>{if(!mapTm)mapTm=requestAnimationFrame(()=>{mapTm=0;if(!$('mapOv').hidden)mapView()})},{passive:true});
+// 選大陸
+function showReg(){
+  const L=$('regL');L.innerHTML='';REG.forEach((g,r)=>{if(r*120>=AN)return;const open=r*120<=mapCur,b=document.createElement('button'),c=document.createElement('canvas'),t=document.createElement('span'),n=document.createElement('b'),m=document.createElement('small');b.className='rg'+(open?'':' lk');b.disabled=!open;sceneArt(c,r*8,360,84,1.5);n.textContent=g.n;let st=0;for(let i=r*120;i<r*120+120;i++)st+=save.adv[i]||0;m.textContent=open?'★ '+st+' / 360':'闖到第 '+(r*120+1)+' 關就會打開';t.append(n,m);b.append(c,t);b.onclick=()=>{$('regOv').hidden=true;mapTo(Math.min(mapCur,r*120))};L.appendChild(b)});$('regOv').hidden=false;
+}
+$('bMapR').onclick=showReg;$('bRegX').onclick=()=>{$('regOv').hidden=true};
+$('bMapX').onclick=()=>{$('mapOv').hidden=true;$('menu').hidden=false;menuAdv()};
 $('bAdvX').onclick=()=>{$('advOv').hidden=true;if($('mapOv').hidden)showMap()};
 let mapW=0;addEventListener('resize',()=>{if(!$('mapOv').hidden&&innerWidth!==mapW){mapW=innerWidth;showMap()}});
 
@@ -1117,7 +1281,7 @@ const BAD=[
  ['滿天星','闖關拿滿 24 顆星',s=>s.lad.reduce((a,b)=>a+(b||0),0),24],
  ['動動腦','解開 10 題',s=>s.pz.length,10],['解題高手','解開 50 題',s=>s.pz.length,50],['百題達成','解開 100 題',s=>s.pz.length,100],
  ['天天報到','連續挑戰 7 天',s=>s.day.n||0,7],['好對手','和朋友連線打完 10 場',s=>Object.values(s.rec).reduce((a,r)=>a+(r.w|0)+(r.l|0),0),10],
- ['出發了','闖過第 15 關',s=>s.adv[14]?1:0,1],['半山腰','闖過第 60 關',s=>s.adv[59]?1:0,1],['登頂','闖過第 120 關',s=>s.adv[119]?1:0,1],['摘星人','闖關地圖拿 200 顆星',s=>s.adv.reduce((a,b)=>a+(b||0),0),200]];
+ ['出發了','闖過第 15 關',s=>s.adv[14]?1:0,1],['半山腰','闖過第 60 關',s=>s.adv[59]?1:0,1],['走出果園','闖過第 120 關',s=>s.adv[119]?1:0,1],['摘星人','闖關地圖拿 200 顆星',s=>s.adv.reduce((a,b)=>a+(b||0),0),200],['穿過五大陸','闖過第 600 關',s=>s.adv[599]?1:0,1],['千關達人','闖過第 1000 關',s=>s.adv[999]?1:0,1],['珠珠王','闖過第 1200 關',s=>s.adv[1199]?1:0,1],['滿天星斗','闖關地圖拿 1500 顆星',s=>s.adv.reduce((a,b)=>a+(b||0),0),1500]];
 function badge(){
   const nw=[];BAD.forEach((b,i)=>{if(!save.bad.includes(i)&&b[2](save)>=b[3]){save.bad.push(i);nw.push(b[0])}});
   if(nw.length){keepSave();toast('達成成就：'+nw.join('、'))}
@@ -1134,13 +1298,13 @@ function showBad(){
 
 /* ---------- start ---------- */
 function start(m,d,l,rd){
-  adv=advGo;advGo=null;puz=null;rand=rd||Math.random;daily=rd?{}:null;closeTip();$('bResShare').hidden=true;
+  adv=advGo;advGo=null;puz=null;$('resC').hidden=true;$('resStar').classList.remove('pop');document.body.classList.toggle('scn',!!adv);rand=rd||Math.random;daily=rd?{}:null;closeTip();$('bResShare').hidden=true;
   lad=l==null?-1:l;tut=null;$('tip').hidden=true;
   mode=m;diff=d||0;over=false;paused=false;elapsed=0;
   P=[mkP(false,cv1)];
   if(m==='cpu'){P.push(mkP(true,cv2));if(lad>=0)P[1].ai=FOE[lad]}
   if(m==='online')P.push(mkP(false,cv2));
-  ['menu','lobby','wait','result','pauseOv','ladder','pzOv','badOv','mapOv','advOv'].forEach(i=>$(i).hidden=true);
+  ['menu','lobby','wait','result','pauseOv','ladder','pzOv','badOv','mapOv','advOv','regOv'].forEach(i=>$(i).hidden=true);
   $('oppBox').hidden=m==='solo';
   $('modeTag').textContent=m==='solo'?'單人練習':m==='cpu'?lad>=0?'闖關 '+(lad+1)+' · '+FOE[lad].n:'電腦 · '+['簡單','普通','困難'][diff]:'連線';
   $('oppName').textContent=m==='online'?(net.oppName||'對手'):lad>=0?FOE[lad].n:'電腦';
@@ -1706,7 +1870,7 @@ function togglePause(){
 $('bPause').onclick=togglePause;
 $('bResume').onclick=()=>{paused=false;$('pauseOv').hidden=true};
 $('bQuit').onclick=()=>{$('pauseOv').hidden=true;paused=false;if(mode==='online'){lose(P[0])}else{const A=adv;run=false;over=true;toMenu();if(A)showMap(A.L.i)}};
-function toMenu(){run=false;musStop();tut=null;puz=null;adv=null;daily=null;closeTip();['lobby','wait','result','pauseOv','ladder','pzOv','badOv','mapOv','advOv'].forEach(i=>$(i).hidden=true);$('menu').hidden=false;if(net.room)leaveRoom()}
+function toMenu(){run=false;musStop();tut=null;puz=null;adv=null;document.body.classList.remove('scn');$('resC').hidden=true;daily=null;closeTip();['lobby','wait','result','pauseOv','ladder','pzOv','badOv','mapOv','advOv','regOv'].forEach(i=>$(i).hidden=true);$('menu').hidden=false;menuAdv();if(net.room)leaveRoom()}
 document.querySelectorAll('[data-cpu]').forEach(b=>b.onclick=()=>start('cpu',+b.dataset.cpu));
 $('bSolo').onclick=()=>start('solo',0);
 $('bLadder').onclick=()=>{initAudio();showMap()};$('bFoe').onclick=()=>{initAudio();showLad()};$('bLad').onclick=()=>{if(lad>=0){showLad();return}const A=adv;toMenu();showMap(A&&!A.win?A.L.i:null)};$('bLadBack').onclick=()=>{$('ladder').hidden=true;$('menu').hidden=false};
@@ -1923,8 +2087,13 @@ function tint(t,W,H,M,al){
   for(const[x,y,r,k]of[[.5+.06*Math.sin(t/9000),1.04,.62,1],[.12,.3+.03*Math.sin(t/11000),.36,.55],[.9,.45+.03*Math.cos(t/13000),.36,.45]]){
     const g=bx.createRadialGradient(x*W,y*H,0,x*W,y*H,r*M);g.addColorStop(0,`rgba(${c},${al*k})`);g.addColorStop(1,`rgba(${c},0)`);bx.fillStyle=g;bx.fillRect(0,0,W,H)}
 }
+let scC=null,scK='';
 function drawBg(t,dt){
   const W=bg.width,H=bg.height,M=Math.max(W,H);
+  if(!$('mapOv').hidden)return;
+  const mw=adv?adv.L.w:!run&&!$('menu').hidden?menuW:-1;
+  if(mw>=0){const k=mw+'|'+W+'|'+H+'|'+opt.theme;if(scK!==k){scK=k;scC=scC||document.createElement('canvas');sceneArt(scC,mw,W,H,1,opt.theme===1?'rgba(255,255,255,.12)':'rgba(16,18,40,.2)')}bx.drawImage(scC,0,0);
+    for(const b of bok){b.y+=b.v*dt*(REG[(mw/8|0)%10].sp==='bubble'?-1:1);if(b.y>1.1)b.y=-.1;if(b.y<-.1)b.y=1.1;bx.globalAlpha=.45;bx.fillStyle='#fff';bx.beginPath();bx.arc((b.x+Math.sin(t/2600+b.ph)*.03)*W,b.y*H,1.2+b.r*22,0,7);bx.fill()}bx.globalAlpha=1;return}
   if(opt.eye){const T=TH[opt.theme],g=bx.createLinearGradient(0,0,0,H);g.addColorStop(0,T.bg[0]);g.addColorStop(1,T.bg[1]);bx.fillStyle=g;bx.fillRect(0,0,W,H);tint(t,W,H,M,opt.theme===1?.16:.2);return}
   let g=bx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2c1d6e');g.addColorStop(.55,'#170f3d');g.addColorStop(1,'#0b0624');
   bx.fillStyle=g;bx.fillRect(0,0,W,H);
@@ -1942,7 +2111,7 @@ function drawBg(t,dt){
 }
 
 /* ---------- boot ---------- */
-drawLogo();fit();
+drawLogo();fit();menuAdv();
 P=[mkP(false,cv1),mkP(true,cv2)];
 requestAnimationFrame(frame);
 }
